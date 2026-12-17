@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Tensor Geometry & Algebraic Topology: Interactive Visual Guide (Modules 1–9)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-page: #070d1a;
+            --bg-card: #0f172a;
+            --bg-canvas: #060b16;
+            --cyan: #38bdf8;
+            --amber: #fbbf24;
+            --emerald: #34d399;
+            --coral: #fb7185;
+            --violet: #a78bfa;
+        }
+        html { scroll-behavior: smooth; background: #070d1a; color: #f1f5f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #070d1a; color: #f1f5f9; margin: 0; overflow-x: hidden; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .lab-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 1.25rem; box-shadow: 0 18px 40px -15px rgba(0,0,0,0.65); overflow: hidden; }
+        .canvas-box {
+            background: radial-gradient(circle at 50% 25%, rgba(30, 64, 175, 0.22), #050a14 85%);
+            border: 1px solid #1e293b;
+            border-radius: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+        canvas.lab-canvas {
+            width: 100%;
+            height: 320px;
+            display: block;
+        }
+        canvas.lab-canvas-tall {
+            width: 100%;
+            height: 350px;
+            display: block;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+        }
+        .pill-btn {
+            padding: 0.38rem 0.75rem;
+            border-radius: 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .pill-btn:hover { border-color: #38bdf8; color: #ffffff; }
+        .pill-btn.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; box-shadow: 0 0 14px rgba(56, 189, 248, 0.35); }
+        .math { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+        .alert-flash { animation: flashCoral 1.3s infinite; }
+        @keyframes flashCoral {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.35); border-color: rgba(251, 113, 133, 0.6); }
+            50% { box-shadow: 0 0 22px 3px rgba(251, 113, 133, 0.65); border-color: #fb7185; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#070d1a]/90 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow">⊗</div>
+                <div>
+                    <div class="text-[10px] mono uppercase tracking-widest text-sky-400">Interactive Visual Laboratory • Dec 2026</div>
+                    <h1 class="text-sm sm:text-base font-bold text-white leading-tight">Arithmetic Tensor Geometry &amp; Algebraic Topology</h1>
+                </div>
+            </div>
+
+            <nav class="flex flex-wrap items-center gap-1 text-[11px] mono">
+                <a href="#mod1" class="px-2 py-1 rounded-md bg-slate-800/80 hover:bg-sky-600 text-slate-200 transition">01</a>
+                <a href="#mod2" class="px-2 py-1 rounded-md bg-slate-800/80 hover:bg-sky-600 text-slate-200 transition">02</a>
+                <a href="#mod3" class="px-2 py-1 rounded-md bg-slate-800/80 hover:bg-sky-600 text-slate-200 transition">03</a>
+                <a href="#mod4" class="px-2 py-1 rounded-md bg-slate-800/80 hover:bg-sky-600 text-slate-200 transition">04</a>
+                <a href="#mod5" class="px-2 py-1 rounded-md bg-slate-800/80 hover:bg-sky-600 text-slate-200 transition">05</a>
+                <a href="#mod6" class="px-2 py-1 rounded-md bg-slate-800/80 hover:bg-sky-600 text-slate-200 transition">06</a>
+                <a href="#mod7" class="px-2 py-1 rounded-md bg-cyan-950 border border-cyan-500/40 hover:bg-cyan-700 text-cyan-300 transition">07</a>
+                <a href="#mod8" class="px-2 py-1 rounded-md bg-rose-950 border border-rose-500/40 hover:bg-rose-700 text-rose-300 transition">08</a>
+                <a href="#mod9" class="px-2 py-1 rounded-md bg-amber-950 border border-amber-500/40 hover:bg-amber-700 text-amber-300 transition">09</a>
+            </nav>
+
+            <button id="toggleAllWorkedBtn" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-semibold transition">
+                📂 Expand All Worked Examples
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="border-b border-slate-800/90 py-8 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs mono mb-3">
+                <span>●</span> Zero-Dependency Self-Contained Canvas Engine • Modules 01–09 Live
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                Visualizing <span class="text-sky-400">Placed Tensors</span>, <span class="text-emerald-400">Adelic Traces</span> &amp; <span class="text-amber-400">Topological Monodromy</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-4xl leading-relaxed">
+                Interact directly with all nine core mechanisms of <strong>Arithmetic Tensor Geometry (ATG)</strong>: step from 2-way wires to 3-way broadcasts, cancel rank-1 blocks into the quantum <i>W</i>-state, throw 100 Cauchy–Crofton knives across Euclidean cities, test 2-adic stability (<i>Y = Z + G + L</i>) and Smith Normal Forms, twist Betti cycles on a 3D torus, audit Lean 4 specs, tame giant Galois conjugates in Tr<sub><i>K</i>/ℚ</sub>(<i>ξT</i>), trap off-line Dedekind zeta zeros via Frobenius mod <i>q</i>, and heat up direct sums via the thermal Log-Sum-Exp law Δ(<i>S</i>).
+            </p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- =================================================================== -->
+        <!-- MODULE 01: ISOMETRIC TENSOR & BROADCAST EXPLORER                    -->
+        <!-- =================================================================== -->
+        <section id="mod1" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-sky-400 uppercase font-semibold">Module 01 • Isometric Tensor &amp; Broadcast Explorer</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">From Scalars &amp; Wires to 3-Way Shared Broadcasts</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="m1Btns">
+                    <button data-mode="scalar" class="pill-btn">0-Leg Scalar</button>
+                    <button data-mode="vector" class="pill-btn">1-Leg Vector</button>
+                    <button data-mode="wire" class="pill-btn">2-Leg Wire (I₄)</button>
+                    <button data-mode="rank1" class="pill-btn">3-Leg Rank-1 (u⊗v⊗w)</button>
+                    <button data-mode="broadcast" class="pill-btn active">3-Leg Shared Broadcast (Yᵢⱼₖ)</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="canvas-box">
+                        <canvas id="cMod1" width="640" height="320" class="lab-canvas"></canvas>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 p-3 rounded-xl border border-slate-800 text-xs mono">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-slate-400">Active Index s ∈ {1..4}:</span>
+                            <button data-s="0" class="m1-s pill-btn active">1</button>
+                            <button data-s="1" class="m1-s pill-btn">2</button>
+                            <button data-s="2" class="m1-s pill-btn">3</button>
+                            <button data-s="3" class="m1-s pill-btn">4</button>
+                        </div>
+                        <button id="m1AutoBtn" class="pill-btn active">⏸ Auto-Pulse: ON</button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <span id="m1Tag" class="inline-block px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 text-xs mono font-semibold">3 Legs • Synchronized Shared-Index Cube</span>
+                        <h4 id="m1Title" class="text-lg font-bold text-white">3-Leg Diagonal Broadcast (Yᵢⱼₖ = 1 if i=j=k)</h4>
+                        <p id="m1Desc" class="text-sm text-slate-300 leading-relaxed">
+                            Only the 3D main spatial diagonal lights up! When Port A selects index <i>s</i>, Ports B and C simultaneously lock onto the exact same <i>s</i>. Unlike a rank-1 product <i>u</i> ⊗ <i>v</i> ⊗ <i>w</i> (zero communication), this broadcasts log₂(4) = 2.00 synchronized bits to three observers at once.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 mono text-xs text-sky-300" id="m1Formula">
+                            Y = e₁⊗e₁⊗e₁ + e₂⊗e₂⊗e₂ + e₃⊗e₃⊗e₃ + e₄⊗e₄⊗e₄
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mono text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">Tensor Rank</div>
+                            <div id="m1Rank" class="text-lg font-bold text-emerald-400 mt-0.5">Rank = 4</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">Shared Bit Cost (log₂ r)</div>
+                            <div id="m1Bits" class="text-lg font-bold text-amber-400 mt-0.5">2.00 bits (3-way)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 02: BORDER RANK & STRASSEN PERTURBATION VISUALIZER           -->
+        <!-- =================================================================== -->
+        <section id="mod2" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-amber-400 uppercase font-semibold">Module 02 • Border Rank &amp; Strassen Perturbation Visualizer</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">Why Raw Rank Breaks: Canceling Two Rank-1 Cubes into the Rank-3 W-State</h3>
+                </div>
+                <div class="flex gap-2">
+                    <button id="m2SweepBtn" class="pill-btn active">▶ Sweep ε → 0.001</button>
+                    <button id="m2ResetBtn" class="pill-btn">Reset ε = 0.50</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="canvas-box">
+                        <canvas id="cMod2" width="640" height="320" class="lab-canvas"></canvas>
+                    </div>
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+                        <div class="flex justify-between text-xs mono">
+                            <span>Perturbation ε: <strong id="m2EpsLbl" class="text-amber-400">0.250</strong></span>
+                            <span class="text-slate-400">T(ε) = ((e₀ + εe₁)<sup>⊗3</sup> − e₀<sup>⊗3</sup>) / ε</span>
+                        </div>
+                        <input id="m2EpsSlider" type="range" min="1" max="1000" value="250">
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                        <p>
+                            For 2D matrices, a limit of rank-2 matrices never exceeds rank 2. For 3-leg tensors, subtracting two huge rank-1 cubes <strong>cancels the (1/ε)e₀⊗e₀⊗e₀ corner</strong> and leaves behind three orthogonal unit cubes:
+                        </p>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 mono text-xs text-amber-300">
+                            W = e₁⊗e₀⊗e₀ + e₀⊗e₁⊗e₀ + e₀⊗e₀⊗e₁  (Exact Rank = 3, Border Rank = 2!)
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            Because Diophantine approximations always carry tiny errors ε, raw rank collapses from 3<sup><i>n</i></sup> to 2<sup><i>n</i></sup>. <strong>Strassen's asymptotic spectrum φ</strong> smooths rank over <i>T</i><sup>⊗<i>n</i></sup> so tiny noise cannot cheat the lower bound!
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mono text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">Raw Tensor Rank</div>
+                            <div id="m2RawLbl" class="text-lg font-bold text-rose-400 mt-0.5">Rank 2 (Border)</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">Strassen Gauge φ(T)</div>
+                            <div class="text-lg font-bold text-sky-400 mt-0.5">2.00 (Smooth)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Worked Example 02 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk2">
+                    <span class="text-xs sm:text-sm font-bold text-amber-300 mono">▸ WORKED EXAMPLE 02: Live 8-Cell (000..111) W-State Inspector &amp; Strassen's 8ⁿ → 7ⁿ Economy</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk2" class="worked-body hidden px-6 pb-6 pt-2 space-y-4">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mono text-xs" id="m2CellsGrid"></div>
+                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-sky-400 mono">Strassen's 8ⁿ → 7ⁿ Economy of Scale:</strong> Multiplying two 2×2 matrices naively takes 8 multiplications, yet Strassen's rank-7 tensor computes 2<sup><i>n</i></sup>×2<sup><i>n</i></sup> blocks in 7<sup><i>n</i></sup> = (2<sup>2.807</sup>)<sup><i>n</i></sup> steps. Taking soft logarithms <i>H<sub>S</sub></i>(<i>T</i>) = Δ(<i>S</i>) log₂ φ<sub><i>S</i></sub>(<i>T</i>) turns Strassen's multiplicative spectrum into ATG's noise-proof planar gauge.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 03: DRAGGABLE EUCLIDEAN MAP & CAUCHY-CROFTON SWEEPING CUTS   -->
+        <!-- =================================================================== -->
+        <section id="mod3" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-emerald-400 uppercase font-semibold">Module 03 • Euclidean Map ℝ² &amp; Cauchy–Crofton Sweeping Cuts</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">Half-Perimeter Broadcast Cost vs. Pairwise Spanning-Tree Wires</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button id="m3PreWire" class="pill-btn">10cm Wire</button>
+                    <button id="m3PreTri" class="pill-btn active">10cm Equilateral △</button>
+                    <button id="m3PreSq" class="pill-btn">4-City Square</button>
+                    <button id="m3KnivesBtn" class="pill-btn bg-amber-500/20 border-amber-400/50 text-amber-300">🔪 Throw 100 Crofton Knives</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
+                <div class="lg:col-span-7 space-y-2">
+                    <div class="canvas-box">
+                        <canvas id="cMod3" width="640" height="340" class="lab-canvas-tall cursor-grab active:cursor-grabbing"></canvas>
+                        <div class="absolute top-2.5 left-3 px-2.5 py-1 rounded bg-slate-950/80 border border-slate-800 text-[11px] mono text-slate-300 pointer-events-none">
+                            Drag cities x₁, x₂, x₃ (or x₄) directly on the plane!
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            In ATG, local linear operations inside each city are free, while sharing a <i>d</i>-valued index across cities <i>I</i> ⊂ ℝ² costs <strong>half the convex-hull perimeter</strong> times log₂ <i>d</i>:
+                        </p>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 mono text-xs text-emerald-300">
+                            W(I) = ½ perim(conv(I)) = (π / 2) · mean_width(conv(I))
+                        </div>
+                        <div class="space-y-2.5 p-3.5 rounded-xl bg-slate-950 border border-slate-800 mono text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="text-sky-400">■ Multi-Way Broadcast ½·perim</span><strong id="m3HullVal">15.00 cm</strong></div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="m3HullBar" class="h-full bg-sky-400" style="width:60%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="text-rose-400">■ Pairwise Wire Tree (MST)</span><strong id="m3MstVal">20.00 cm</strong></div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="m3MstBar" class="h-full bg-rose-500" style="width:80%"></div></div>
+                            </div>
+                            <div class="pt-1 flex justify-between border-t border-slate-800 text-amber-300">
+                                <span>Irreducible Wire Deficit:</span><strong id="m3GapVal">+5.00 cm / bit</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mono text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">Caliper Shadow w(θ)</div>
+                            <div id="m3ShadowVal" class="text-base font-bold text-emerald-400 mt-0.5">9.65 cm</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">Separating Knife Hits</div>
+                            <div id="m3KnifeVal" class="text-base font-bold text-amber-400 mt-0.5">Click Throw!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Worked Example 03 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk3">
+                    <span class="text-xs sm:text-sm font-bold text-emerald-300 mono">▸ WORKED EXAMPLE 03: Cauchy–Crofton Integral Proof (15 cm vs 20 cm) &amp; No-Steiner-Hub Rule</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk3" class="worked-body hidden px-6 pb-6 pt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <strong class="text-emerald-400 mono block mb-1">1. Why Half-Perimeter? (The Two-Edge Knife Rule)</strong>
+                        Every straight line slicing through triangle <i>ABC</i> enters across one edge and exits across another—cutting <strong>exactly 2 edges</strong>. Integrating Crofton's line measure over all angles θ ∈ [0, π] yields ½(|AB| + |BC| + |CA|) = ½(10 + 10 + 10) = <strong>15.0 cm</strong>, whereas two 10 cm matrix wires cost <strong>20.0 cm</strong>.
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <strong class="text-amber-400 mono block mb-1">2. Why Not Route Wires via a Central Steiner Point (17.32 cm)?</strong>
+                        A Fermat–Torricelli hub inside the triangle has total wire length 10√3 ≈ 17.32 cm, still worse than 15 cm—and <strong>strictly illegal in ATG</strong>! Tensor restrictions ⊗<sub><i>x</i>∈<i>S</i></sub> <i>A<sub>x</sub></i> only act at pre-assigned cities <i>x</i> ∈ <i>S</i>; you cannot conjure a linear relay hub in empty space.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 04: TWO-ERROR ADELIC STABILITY LAB (Y = Z + G + L)           -->
+        <!-- =================================================================== -->
+        <section id="mod4" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800">
+                <div class="text-xs mono text-violet-400 uppercase font-semibold">Module 04 • Two-Error Adelic Stability Lab</div>
+                <h3 class="text-xl font-bold text-white mt-0.5">Surviving Simultaneous 2-Adic &amp; Analytic Perturbations: Y = Z + G + L</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="canvas-box">
+                        <canvas id="cMod4" width="640" height="320" class="lab-canvas"></canvas>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 text-xs mono">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Denom bits b (2⁻ᵇℤ)</span><strong id="m4BLbl" class="text-sky-400">2</strong></div>
+                            <input id="m4B" type="range" min="0" max="12" value="2">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>2-adic power q (2ᵍℤ)</span><strong id="m4QLbl" class="text-violet-400">16</strong></div>
+                            <input id="m4Q" type="range" min="2" max="24" value="16">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Noise ‖L‖_F</span><strong id="m4LLbl" class="text-amber-400">0.03</strong></div>
+                            <input id="m4L" type="range" min="0" max="45" value="3">
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                        <p>
+                            Decompose an ideal shared broadcast <i>Y</i> entrywise into a dyadic rational core <i>Z</i> ∈ 2<sup>−<i>b</i></sup>ℤ, a huge integer <i>G</i> ∈ 2<sup><i>q</i></sup>ℤ (tiny in 2-adic norm |<i>G</i>|₂ = 2<sup>−<i>q</i></sup>), and archimedean noise <i>L</i>.
+                        </p>
+                        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5 mono text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-400">Retained Planar Cost P(Z):</span>
+                                <span id="m4Badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">STABLE ABOVE WIRES</span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span id="m4PVal" class="text-3xl font-extrabold text-sky-400">1.35</span>
+                                <span class="text-slate-400">Target w(Y)=1.50 | Wire Floor=1.00</span>
+                            </div>
+                            <div class="relative w-full h-3.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="m4PBar" class="h-full bg-gradient-to-r from-violet-500 via-sky-400 to-emerald-400" style="width:90%"></div>
+                                <div class="absolute top-0 bottom-0 w-0.5 bg-rose-400" style="left:66.6%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mono text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">Bit Ratio β = b/(b+q)</div>
+                            <div id="m4Beta" class="text-base font-bold text-violet-400 mt-0.5">0.111</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="text-slate-400">2-Adic Radius |G|₂</div>
+                            <div id="m4Norm2" class="text-base font-bold text-emerald-400 mt-0.5">2⁻¹⁶ (Tiny!)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Worked Example 04 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk4">
+                    <span class="text-xs sm:text-sm font-bold text-violet-300 mono">▸ WORKED EXAMPLE 04: The −1023 + 1024 = 1 Paradox &amp; 2×2 Smith Normal Form Calculator</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk4" class="worked-body hidden px-6 pb-6 pt-2 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs mono">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2.5">
+                        <div class="font-bold text-violet-300">A. −1023 ≡ 1 (mod 1024) Cell Decomposition</div>
+                        <div class="flex gap-2 items-center">
+                            <span>q (2ᵍ):</span>
+                            <input id="wk4Q" type="number" min="4" max="16" value="10" class="w-16 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-sky-300">
+                            <span>Noise L:</span>
+                            <input id="wk4L" type="number" step="0.01" min="-0.25" max="0.25" value="0.00" class="w-20 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-amber-300">
+                        </div>
+                        <div id="wk4Out" class="p-3 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 leading-relaxed"></div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-emerald-300">B. 2×2 Smith Normal Form (Hidden 2⁴ Factor)</span>
+                            <button id="wk4ResetSnf" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white">Reset [3,5;1,7]</button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="grid grid-cols-2 gap-1.5 w-28">
+                                <input id="snf00" type="number" value="3" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-center">
+                                <input id="snf01" type="number" value="5" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-center">
+                                <input id="snf10" type="number" value="1" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-center">
+                                <input id="snf11" type="number" value="7" class="p-1.5 rounded bg-slate-950 border border-slate-700 text-center">
+                            </div>
+                            <span class="text-slate-400">→</span>
+                            <div id="snfResult" class="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/30 text-emerald-300 flex-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 05: DUAL-CANVAS TOPOLOGICAL MONODROMY (π₁) & PERIODS         -->
+        <!-- =================================================================== -->
+        <section id="mod5" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-rose-400 uppercase font-semibold">Module 05 • Topological Monodromy (π₁) &amp; Betti–de Rham Periods</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">Winding Around λ = 0 Shears Betti Cycles on the 3D Elliptic Torus E_λ(ℂ)</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="m5OrbitBtn" class="pill-btn active">⏸ Auto-Orbit w: ON</button>
+                    <button id="m5FakeBtn" class="pill-btn border-rose-500/50 text-rose-300">⚡ Inject Fake Algebraic Period Relation</button>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="canvas-box">
+                        <canvas id="cMod5Base" width="520" height="320" class="lab-canvas cursor-pointer"></canvas>
+                        <div class="absolute top-2.5 left-3 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-800 text-[11px] mono text-amber-300">
+                            Punctured Base W(ℂ) \ {0, 1} • Drag w around 0!
+                        </div>
+                    </div>
+                    <div class="canvas-box">
+                        <canvas id="cMod5Torus" width="520" height="320" class="lab-canvas"></canvas>
+                        <div class="absolute top-2.5 left-3 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-800 text-[11px] mono text-emerald-300">
+                            3D Fiber Torus E_λ(ℂ) • Green γ₁ &amp; Twisting Amber γ₂
+                        </div>
+                    </div>
+                </div>
+                <div id="m5StatusBanner" class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-3 mono text-xs">
+                    <div>Winding Number <strong id="m5WindLbl" class="text-amber-400">m = 0</strong> &nbsp;|&nbsp; Monodromy Action: <span id="m5CycleLbl" class="text-sky-300">γ₂ ↦ γ₂ + 0·γ₁</span></div>
+                    <div id="m5ClashLbl" class="text-emerald-400 font-bold">✓ Complex Place (1.50n) Matches 2-Adic Gauss–Manin Jet (1.50n)</div>
+                </div>
+            </div>
+            <!-- Worked Example 05 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk5">
+                    <span class="text-xs sm:text-sm font-bold text-rose-300 mono">▸ WORKED EXAMPLE 05: Betti–de Rham Dictionary, 2×2 Period Matrix &amp; Dehn Twist Phase Slider</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk5" class="worked-body hidden px-6 pb-6 pt-2 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-300">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2 leading-relaxed">
+                        <div><strong class="text-emerald-400 mono">Betti H₁ ("Where we integrate"):</strong> Topological loops γ₁, γ₂ on torus <i>E</i><sub>λ</sub>(ℂ) or circle around 0 in ℂ<sup>×</sup>.</div>
+                        <div><strong class="text-sky-400 mono">de Rham H¹ ("What we integrate"):</strong> Algebraic forms ω₁ = <i>dx/y</i>, ω₂ = <i>x dx/y</i>, or <i>dz/z</i> (giving 2π<i>i</i> and ln α).</div>
+                        <div><strong class="text-amber-400 mono">Monodromy Twist:</strong> Looping <i>m</i> times around λ = 0 multiplies the 2×2 period matrix <i>P</i>(λ) on the left by <span class="mono text-white">[[1, 0], [2m, 1]]</span>.</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 mono">
+                        <div class="flex justify-between">
+                            <span class="text-rose-300 font-bold">Interactive Dehn Twist Phase:</span>
+                            <span id="wk5PhaseLbl" class="text-amber-300">Twist 360° (m = 1)</span>
+                        </div>
+                        <input id="wk5Slider" type="range" min="0" max="3" step="1" value="1">
+                        <div id="wk5MatrixBox" class="p-3 rounded-lg bg-slate-950 border border-slate-800 text-sky-300">
+                            Cut along meridian γ₁ → Twist 360° → Reglue: P(λ) ↦ [[1, 0], [2, 1]] · P(λ)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 06: BALMER TTG VS OPENAI ATG & LEAN 4 VERIFICATION BOUNDARY  -->
+        <!-- =================================================================== -->
+        <section id="mod6" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-indigo-400 uppercase font-semibold">Module 06 • Paradigm Contrast &amp; Lean 4 Audit</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">Balmer's Tensor Triangular Geometry (TTG) vs. OpenAI's ATG</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="m6Filters">
+                    <button data-f="all" class="pill-btn active">All (7)</button>
+                    <button data-f="lean" class="pill-btn">Lean 4 Formalized</button>
+                    <button data-f="partial" class="pill-btn">Partial</button>
+                    <button data-f="prose" class="pill-btn">Unformalized Prose</button>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-6">
+                <div class="canvas-box">
+                    <canvas id="cMod6" width="960" height="270" style="width:100%;height:260px;display:block;"></canvas>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs" id="m6Grid">
+                    <div data-st="lean" class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1.5">
+                        <div class="flex justify-between mono"><span class="text-emerald-400 font-bold">✓ LEAN 4 CHECKED</span><span class="text-slate-400">Family 384</span></div>
+                        <div class="font-bold text-white text-sm">Extended Riemann Hypothesis (ERH)</div>
+                        <p class="text-slate-400">Dedekind ζ<sub>K</sub>(s) ≠ 0 off Re(s)=½ via Frobenius mod q &amp; planar convex excess; shares 306 Lean declarations with abc.</p>
+                    </div>
+                    <div data-st="lean" class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1.5">
+                        <div class="flex justify-between mono"><span class="text-emerald-400 font-bold">✓ LEAN 4 CHECKED</span><span class="text-slate-400">Family 383</span></div>
+                        <div class="font-bold text-white text-sm">Explicit Number-Field abc</div>
+                        <p class="text-slate-400">Placewise adelic tensor choice &amp; jet congruences; zero topological sheaf dependencies.</p>
+                    </div>
+                    <div data-st="lean" class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1.5">
+                        <div class="flex justify-between mono"><span class="text-emerald-400 font-bold">✓ LEAN 4 (&gt;1.41M LOC)</span><span class="text-slate-400">Family 382</span></div>
+                        <div class="font-bold text-white text-sm">Schanuel &amp; Odd Zeta ζ(2k+1)</div>
+                        <p class="text-slate-400">Bypasses general sheaf cohomology in Lean via concrete 2-adic Taylor series for eᶻ and Liₖ(z).</p>
+                    </div>
+                    <div data-st="partial" class="p-4 rounded-xl bg-slate-950 border border-sky-500/30 space-y-1.5">
+                        <div class="flex justify-between mono"><span class="text-sky-400 font-bold">◐ PARTIAL LEAN</span><span class="text-slate-400">Family 385</span></div>
+                        <div class="font-bold text-white text-sm">Simultaneous Adelic Comparison</div>
+                        <p class="text-slate-400">Dec 14 "One law for all tensors" random prime measure; two power-equation corollaries formalized.</p>
+                    </div>
+                    <div data-st="partial" class="p-4 rounded-xl bg-slate-950 border border-indigo-500/30 space-y-1.5">
+                        <div class="flex justify-between mono"><span class="text-indigo-400 font-bold">◐ SEPARATE TOPOLOGY</span><span class="text-slate-400">Dec 4 Cluster</span></div>
+                        <div class="font-bold text-white text-sm">Exotic 4-Spheres (Khovanov Lasagna)</div>
+                        <p class="text-slate-400">Skein lasagna smooth 4D Poincaré counterexample candidate; mathematically independent of ATG.</p>
+                    </div>
+                    <div data-st="prose" class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1.5">
+                        <div class="flex justify-between mono"><span class="text-amber-400 font-bold">⏳ PROSE ONLY (400pp)</span><span class="text-slate-400">Family 382 Core</span></div>
+                        <div class="font-bold text-white text-sm">General Period Monodromy &amp; Hodge</div>
+                        <p class="text-slate-400">Full Betti–de Rham–2-adic comparison &amp; π₁ monodromy trilogy; awaiting human Hodge-theory audit.</p>
+                    </div>
+                    <div data-st="prose" class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1.5">
+                        <div class="flex justify-between mono"><span class="text-amber-400 font-bold">⏳ PROSE ONLY</span><span class="text-slate-400">Family 382</span></div>
+                        <div class="font-bold text-white text-sm">Mumford–Tate Conjecture</div>
+                        <p class="text-slate-400">Compares Betti H¹(A(ℂ),ℚ) with ℓ-adic étale Galois representations; relies on unformalized prose core.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Worked Example 06 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk6">
+                    <span class="text-xs sm:text-sm font-bold text-indigo-300 mono">▸ WORKED EXAMPLE 06: Lean 4 2-Adic Taylor Bypass &amp; Boundary Specification Code Inspector</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk6" class="worked-body hidden px-6 pb-6 pt-2 space-y-3 text-xs">
+                    <div class="flex gap-2">
+                        <button id="wk6BtnErh" class="pill-btn active">Inspect: theorem ERH</button>
+                        <button id="wk6BtnSch" class="pill-btn">Inspect: theorem Schanuel</button>
+                    </div>
+                    <pre id="wk6Code" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 mono text-sky-300 overflow-x-auto leading-relaxed"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 07: NUMBER-FIELD TRACE Tr_{K/Q}(ξT) & GIANT CONJUGATES       -->
+        <!-- =================================================================== -->
+        <section id="mod7" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-cyan-400 uppercase font-semibold">Module 07 • Number-Field Trace Simulator Tr_{K/ℚ}(ξT)</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">The "Giant Conjugates" Paradox: Why 10⁶ Conjugate Entries Don't Break ATG</h3>
+                </div>
+                <div class="flex gap-2">
+                    <button id="m7ModeRank1" class="pill-btn active">Conjugate: Rank-1 Product (P = 0)</button>
+                    <button id="m7ModeWire" class="pill-btn">Conjugate: Single 2-Point Wire (P = 0.5)</button>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="canvas-box">
+                    <canvas id="cMod7" width="960" height="320" class="lab-canvas"></canvas>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <div class="lg:col-span-6 bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 mono text-xs space-y-1.5">
+                        <div class="flex justify-between">
+                            <span>Field Exponent m in αₘ = (1 − √2)ᵐ: <strong id="m7MLbl" class="text-cyan-300">8</strong></span>
+                            <span>|σ₂(αₘ)| = <strong id="m7AmpLbl" class="text-rose-400">1,154</strong></span>
+                        </div>
+                        <input id="m7MSlider" type="range" min="1" max="14" value="8">
+                    </div>
+                    <div class="lg:col-span-6 text-xs text-slate-300 leading-relaxed">
+                        Taking the field trace <span class="mono text-cyan-300">Tr<sub>ℚ(√2)/ℚ</sub>(T) = ι(T) + σ₂(T)</span> produces rational numbers. Even when conjugate entries explode like <span class="mono text-rose-300">(1+√2)ᵐ &gt; 10⁵</span> (destroying classical triangle-inequality bounds), multiplying a rank-1 tensor or single wire by 10⁵ leaves its Strassen gauge <strong>unchanged</strong> (φ(λW) = φ(W))!
+                    </div>
+                </div>
+            </div>
+            <!-- Worked Example 07 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk7">
+                    <span class="text-xs sm:text-sm font-bold text-cyan-300 mono">▸ WORKED EXAMPLE 07: Exact ℚ(√2) Trace Calculator with αₘ = (1 − √2)ᵐ &amp; (1 + √2)ᵐ</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk7" class="worked-body hidden px-6 pb-6 pt-2">
+                    <div id="wk7Out" class="p-4 rounded-xl bg-slate-900 border border-slate-800 mono text-xs text-slate-200 space-y-1.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 08: EXTENDED RIEMANN HYPOTHESIS (ERH) & FROBENIUS TRAP       -->
+        <!-- =================================================================== -->
+        <section id="mod8" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-rose-400 uppercase font-semibold">Module 08 • Extended Riemann Hypothesis (ERH) &amp; Frobenius Trap (mod q)</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">Off-Line Zeta Zero Drift vs. Planar Frobenius Lower Bound</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="m8CritBtn" class="pill-btn">Snap to Critical Line (β = 0.50)</button>
+                    <button id="m8OffBtn" class="pill-btn active">Off-Line Drift (β = 0.76)</button>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="canvas-box">
+                    <canvas id="cMod8" width="960" height="330" class="lab-canvas cursor-ew-resize"></canvas>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-900/90 p-4 rounded-xl border border-slate-800 mono text-xs">
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Zero Real Part β = Re(ρ):</span><strong id="m8BetaLbl" class="text-rose-400">0.76</strong></div>
+                        <input id="m8Beta" type="range" min="50" max="95" value="76">
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Auxiliary Prime q:</span><strong id="m8QLbl" class="text-sky-400">7</strong></div>
+                        <select id="m8QSel" class="w-full px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-slate-200">
+                            <option value="5">q = 5</option>
+                            <option value="7" selected>q = 7</option>
+                            <option value="11">q = 11</option>
+                            <option value="13">q = 13</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Multiplicity Mode:</span><strong id="m8ModeLbl" class="text-emerald-400">Frobenius m = q</strong></div>
+                        <select id="m8ExpSel" class="w-full px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-slate-200">
+                            <option value="frob" selected>Frobenius Fold m = q (bᵐ ≡ b)</option>
+                            <option value="fermat">Fermat Collapse m = q−1 (bᵐ ≡ 1)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="m8Banner" class="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/50 mono text-xs flex flex-wrap justify-between items-center gap-2">
+                    <span id="m8BannerTxt" class="text-rose-200 font-bold">🚨 ADELIC CONTRADICTION: Off-line zero β = 0.76 forces prime-bias upper bound e_up(T) → 0 below planar Frobenius floor c⌊√log m⌋!</span>
+                    <span class="text-amber-300">Drag zero horizontally on left strip!</span>
+                </div>
+            </div>
+            <!-- Worked Example 08 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk8">
+                    <span class="text-xs sm:text-sm font-bold text-rose-300 mono">▸ WORKED EXAMPLE 08: Live bᵐ mod q Frobenius Table &amp; Stepanov vs. Alpöge–Claude vs. ATG</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk8" class="worked-body hidden px-6 pb-6 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+                    <div id="wk8Table" class="lg:col-span-6 p-4 rounded-xl bg-slate-900 border border-slate-800 mono overflow-x-auto"></div>
+                    <div class="lg:col-span-6 p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 space-y-1.5 leading-relaxed">
+                        <div><strong class="text-sky-400 mono">1. Stepanov–Bombieri (𝔽ₚ curves):</strong> Uses polynomial degree vs Frobenius <i>x<sup>p</sup></i> to guarantee auxiliary polynomial ≠ 0.</div>
+                        <div><strong class="text-violet-400 mono">2. Alpöge–Claude (Dec 7, 2026):</strong> Unitary group theta lifts; requires heavy Galois &amp; Selmer cohomology <i>H</i>¹(<i>G<sub>K</sub>, M</i>) to control projection denominators.</div>
+                        <div><strong class="text-emerald-400 mono">3. OpenAI ATG (Dec 12, 2026):</strong> Bypasses Selmer cohomology! Uses <i>b<sup>q</sup> ≡ b</i> (mod <i>q</i>) + Smith factors + planar convex excess over any number field <i>K</i>.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- MODULE 09: THE "THERMAL" LOG-SUM-EXP DIRECT-SUM LAW (Δ(S) TEMP)     -->
+        <!-- =================================================================== -->
+        <section id="mod9" class="lab-card scroll-mt-20">
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs mono text-amber-400 uppercase font-semibold">Module 09 • Statistical Mechanics of Placed Direct Sums</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">The "Thermal" Log-Sum-Exp Law: Half-Perimeter Δ(S) as Spatial Temperature</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button data-d="0.05" class="m9-pre pill-btn">❄️ Absolute Zero (Δ=0.05)</button>
+                    <button data-d="1.50" class="m9-pre pill-btn active">△ Unit Triangle (Δ=1.50)</button>
+                    <button data-d="4.00" class="m9-pre pill-btn">🔥 Wide Adelic Network (Δ=4.00)</button>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="canvas-box">
+                        <canvas id="cMod9Map" width="520" height="320" class="lab-canvas"></canvas>
+                    </div>
+                    <div class="canvas-box">
+                        <canvas id="cMod9Plot" width="520" height="320" class="lab-canvas"></canvas>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-slate-900/90 p-4 rounded-xl border border-slate-800 mono text-xs">
+                    <div class="lg:col-span-4">
+                        <div class="flex justify-between mb-1"><span>Spatial Temp Δ(S):</span><strong id="m9DLbl" class="text-amber-400">1.50 km</strong></div>
+                        <input id="m9DSlider" type="range" min="5" max="450" value="150">
+                    </div>
+                    <div class="lg:col-span-3">
+                        <div class="flex justify-between mb-1"><span>Direct-Sum Blocks m:</span><strong id="m9MLbl" class="text-sky-400">4</strong></div>
+                        <input id="m9MSlider" type="range" min="2" max="6" value="4">
+                    </div>
+                    <div class="lg:col-span-5 grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                            <div class="text-[10px] text-slate-400">Tropical Max</div>
+                            <div id="m9MaxOut" class="text-sm font-bold text-sky-400">6.00</div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-slate-950 border border-amber-500/40">
+                            <div class="text-[10px] text-slate-400">Exact H_LSE</div>
+                            <div id="m9LseOut" class="text-sm font-bold text-amber-400">6.88</div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-slate-950 border border-rose-500/40">
+                            <div class="text-[10px] text-slate-400">Entropy Tax</div>
+                            <div id="m9TaxOut" class="text-sm font-bold text-rose-400">+0.88</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Worked Example 09 -->
+            <div class="border-t border-slate-800 bg-slate-950/60">
+                <button class="worked-toggle w-full px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-900/80 transition" data-target="wk9">
+                    <span class="text-xs sm:text-sm font-bold text-amber-300 mono">▸ WORKED EXAMPLE 09: Stat-Mech ↔ ATG Dictionary &amp; 3-Block Boltzmann Step-by-Step Calculator</span>
+                    <span class="wk-arrow text-xs mono text-sky-400">Expand ▼</span>
+                </button>
+                <div id="wk9" class="worked-body hidden px-6 pb-6 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+                    <div class="lg:col-span-5 p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5 text-slate-300">
+                        <div class="font-bold text-amber-300 mono mb-1">Statistical Mechanics ↔ ATG Dictionary</div>
+                        <div>• <strong>Temperature T:</strong> Hull half-perimeter Δ(<i>S</i>) = ½ perim(conv(<i>S</i>))</div>
+                        <div>• <strong>Partition Sum Z:</strong> ∑ φ<sub><i>S</i></sub>(<i>T<sub>i</sub></i>) = ∑ 2<sup><i>H<sub>i</sub></i> / Δ(<i>S</i>)</sup></div>
+                        <div>• <strong>Boltzmann Share pᵢ:</strong> 2<sup><i>H<sub>i</sub></i> / Δ(<i>S</i>)</sup> / <i>Z</i></div>
+                        <div>• <strong>Free Energy:</strong> <i>H<sub>S</sub></i>(⊕<i>T<sub>i</sub></i>) = Δ(<i>S</i>) log₂ <i>Z</i> = ∑ <i>p<sub>i</sub>H<sub>i</sub></i> + Δ(<i>S</i>)<i>S</i>(<i>p</i>)</div>
+                    </div>
+                    <div class="lg:col-span-7 p-4 rounded-xl bg-slate-900 border border-slate-800 mono space-y-2.5">
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="bg-slate-950 p-2 rounded border border-slate-800">H₁ <input id="wk9H1" type="number" step="0.5" value="6.0" class="w-full bg-transparent text-amber-300 font-bold outline-none"></label>
+                            <label class="bg-slate-950 p-2 rounded border border-slate-800">H₂ <input id="wk9H2" type="number" step="0.5" value="4.5" class="w-full bg-transparent text-sky-300 font-bold outline-none"></label>
+                            <label class="bg-slate-950 p-2 rounded border border-slate-800">H₃ <input id="wk9H3" type="number" step="0.5" value="3.0" class="w-full bg-transparent text-emerald-300 font-bold outline-none"></label>
+                        </div>
+                        <div id="wk9CalcOut" class="p-3 rounded-lg bg-slate-950 border border-slate-800 text-slate-200 leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 py-6 text-center text-xs mono text-slate-500">
+        Arithmetic Tensor Geometry &amp; Algebraic Topology • Self-Contained Interactive Visual Laboratory (Modules 01–09)
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- BULLETPROOF ZERO-DEPENDENCY CANVAS ENGINE                           -->
+    <!-- =================================================================== -->
+    <script>
+    (function () {
+        // Bulletproof HiDPI Canvas Sizing (NEVER returns 0 width or 0 height)
+        function prepCanvas(canvas, fallbackW, fallbackH) {
+            if (!canvas) return null;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const cssW = canvas.clientWidth || fallbackW || 600;
+            const cssH = canvas.clientHeight || fallbackH || 320;
+            const targetW = Math.max(100, Math.floor(cssW * dpr));
+            const targetH = Math.max(100, Math.floor(cssH * dpr));
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+            }
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, cssW, cssH);
+            return { ctx, w: cssW, h: cssH };
+        }
+
+        // Shared 2.5D Isometric Voxel Cube Renderer
+        function drawCube(ctx, cx, cy, r, colorHex, alpha, glow) {
+            const dx = r * 0.866;
+            const dy = r * 0.5;
+            const h = r * 0.9;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            if (glow) {
+                ctx.shadowColor = colorHex;
+                ctx.shadowBlur = 14;
+            }
+            // Top face
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - h);
+            ctx.lineTo(cx + dx, cy - h + dy);
+            ctx.lineTo(cx, cy - h + 2 * dy);
+            ctx.lineTo(cx - dx, cy - h + dy);
+            ctx.closePath();
+            ctx.fillStyle = colorHex;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Left face
+            ctx.beginPath();
+            ctx.moveTo(cx - dx, cy - h + dy);
+            ctx.lineTo(cx, cy - h + 2 * dy);
+            ctx.lineTo(cx, cy + 2 * dy);
+            ctx.lineTo(cx - dx, cy + dy);
+            ctx.closePath();
+            ctx.fillStyle = colorHex;
+            ctx.fill();
+            ctx.stroke();
+
+            // Right face
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - h + 2 * dy);
+            ctx.lineTo(cx + dx, cy - h + dy);
+            ctx.lineTo(cx + dx, cy + dy);
+            ctx.lineTo(cx, cy + 2 * dy);
+            ctx.closePath();
+            ctx.fillStyle = colorHex;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function isoPos(i, j, k, cx, cy, step) {
+            return {
+                x: cx + (i - k) * 0.866 * step,
+                y: cy + ((i + k) * 0.5 - j * 0.88) * step
+            };
+        }
+
+        function roundBox(ctx, x, y, w, h, rad, fill, stroke) {
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y);
+            ctx.lineTo(x + w - rad, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+            ctx.lineTo(x + w, y + h - rad);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+            ctx.lineTo(x + rad, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+            ctx.lineTo(x, y + rad);
+            ctx.quadraticCurveTo(x, y, x + rad, y);
+            ctx.closePath();
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+        }
+
+        // Global Worked Examples Accordion Controls
+        let allOpen = false;
+        document.querySelectorAll('.worked-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const body = document.getElementById(btn.dataset.target);
+                const arrow = btn.querySelector('.wk-arrow');
+                const open = body.classList.contains('hidden');
+                body.classList.toggle('hidden', !open);
+                if (arrow) arrow.textContent = open ? 'Collapse ▲' : 'Expand ▼';
+            });
+        });
+        document.getElementById('toggleAllWorkedBtn').addEventListener('click', (e) => {
+            allOpen = !allOpen;
+            document.querySelectorAll('.worked-toggle').forEach(btn => {
+                const body = document.getElementById(btn.dataset.target);
+                const arrow = btn.querySelector('.wk-arrow');
+                body.classList.toggle('hidden', !allOpen);
+                if (arrow) arrow.textContent = allOpen ? 'Collapse ▲' : 'Expand ▼';
+            });
+            e.currentTarget.textContent = allOpen ? '📁 Collapse All Worked Examples' : '📂 Expand All Worked Examples';
+        });
+
+        const PAL = ['#38bdf8', '#fbbf24', '#34d399', '#fb7185'];
+
+        /* -------------------------------------------------------------------
+           MODULE 01 STATE & DRAW
+        ------------------------------------------------------------------- */
+        const m1 = { mode: 'broadcast', s: 0, auto: true, lastTick: 0, c: document.getElementById('cMod1') };
+        const M1_INFO = {
+            scalar: ['0 Legs • Single Number', '0-Leg Scalar (c ∈ K)', 'A single number at one location with zero legs and no cross-space index sharing.', 'c ∈ K  (1 entry)', 'Rank = 1', '0.00 bits'],
+            vector: ['1 Leg • Single Port List', '1-Leg Vector (v ∈ V₁)', 'A 1D list of 4 numbers attached to Port B alone; stepping s highlights entries locally.', 'v = v₁e₁ + v₂e₂ + v₃e₃ + v₄e₄', '1D List', '0.00 bits'],
+            wire: ['2 Legs • Bipartite Matrix Wire', '2-Leg Identity Wire (I₄)', 'Connects Port A and Port B along a 2D diagonal (i = j), transmitting log₂(4) = 2 bits across one wire.', 'I₄ = e₁⊗e₁ + e₂⊗e₂ + e₃⊗e₃ + e₄⊗e₄', 'Rank = 4', '2.00 bits (2-way)'],
+            rank1: ['3 Legs • Uncoupled Product', '3-Leg Rank-1 Product (u ⊗ v ⊗ w)', 'Three ports hold independent local vectors. A 2×2×2 corner lights up with zero cross-port synchronization!', 'Tᵢⱼₖ = uᵢ · vⱼ · wₖ  (Simple Tensor)', 'Rank = 1', '0.00 bits'],
+            broadcast: ['3 Legs • Synchronized Shared-Index Cube', '3-Leg Diagonal Broadcast (Yᵢⱼₖ = 1 if i=j=k)', 'Only the 3D main diagonal lights up! Ports A, B, and C lock onto the exact same index s simultaneously.', 'Y = e₁⊗e₁⊗e₁ + e₂⊗e₂⊗e₂ + e₃⊗e₃⊗e₃ + e₄⊗e₄⊗e₄', 'Rank = 4', '2.00 bits (3-way)']
+        };
+        function syncM1UI() {
+            const inf = M1_INFO[m1.mode];
+            document.getElementById('m1Tag').textContent = inf[0];
+            document.getElementById('m1Title').textContent = inf[1];
+            document.getElementById('m1Desc').textContent = inf[2];
+            document.getElementById('m1Formula').textContent = inf[3];
+            document.getElementById('m1Rank').textContent = inf[4];
+            document.getElementById('m1Bits').textContent = inf[5];
+            document.querySelectorAll('#m1Btns .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m1.mode));
+            document.querySelectorAll('.m1-s').forEach(b => b.classList.toggle('active', parseInt(b.dataset.s, 10) === m1.s));
+        }
+        document.querySelectorAll('#m1Btns .pill-btn').forEach(b => b.addEventListener('click', () => { m1.mode = b.dataset.mode; syncM1UI(); }));
+        document.querySelectorAll('.m1-s').forEach(b => b.addEventListener('click', () => {
+            m1.s = parseInt(b.dataset.s, 10); m1.auto = false;
+            document.getElementById('m1AutoBtn').textContent = '▶ Auto-Pulse: OFF';
+            document.getElementById('m1AutoBtn').classList.remove('active');
+            syncM1UI();
+        }));
+        document.getElementById('m1AutoBtn').addEventListener('click', (e) => {
+            m1.auto = !m1.auto;
+            e.currentTarget.textContent = m1.auto ? '⏸ Auto-Pulse: ON' : '▶ Auto-Pulse: OFF';
+            e.currentTarget.classList.toggle('active', m1.auto);
+        });
+
+        function drawMod1(t) {
+            if (m1.auto && t - m1.lastTick > 1200) { m1.s = (m1.s + 1) % 4; m1.lastTick = t; syncM1UI(); }
+            const p = prepCanvas(m1.c, 640, 320);
+            if (!p) return;
+            const { ctx, w, h } = p;
+            const cx = w * 0.5, cy = h * 0.54, step = Math.min(w, h) * 0.085;
+            const col = PAL[m1.s];
+
+            const ports = [
+                { x: cx - step * 4.2, y: cy + step * 1.7, lbl: 'Port A (i)' },
+                { x: cx, y: cy - step * 3.5, lbl: 'Port B (j)' },
+                { x: cx + step * 4.2, y: cy + step * 1.7, lbl: 'Port C (k)' }
+            ];
+            const pulseLine = (a, b) => {
+                const u = (t * 0.0016) % 1;
+                ctx.strokeStyle = col;
+                ctx.globalAlpha = 0.4;
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 4]);
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, 4.5, 0, Math.PI * 2);
+                ctx.fillStyle = col;
+                ctx.fill();
+            };
+            const drawPortNode = (pt, on) => {
+                ctx.beginPath(); ctx.arc(pt.x, pt.y, 13, 0, Math.PI * 2);
+                ctx.fillStyle = on ? col : '#1e293b'; ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+                ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+                ctx.fillText(pt.lbl, pt.x, pt.y + 26);
+            };
+
+            if (m1.mode === 'scalar') {
+                drawCube(ctx, cx, cy, step * 0.9, col, 0.95, true);
+            } else if (m1.mode === 'vector') {
+                drawPortNode(ports[1], true);
+                for (let j = 0; j < 4; j++) {
+                    const q = isoPos(0, 1.5 - j, 0, cx, cy, step);
+                    drawCube(ctx, q.x, q.y, step * 0.4, j === m1.s ? col : '#334155', j === m1.s ? 0.95 : 0.35, j === m1.s);
+                }
+            } else if (m1.mode === 'wire') {
+                drawPortNode(ports[0], true); drawPortNode(ports[1], true);
+                const hit = isoPos(m1.s - 1.5, 1.5 - m1.s, 0, cx, cy, step);
+                pulseLine(ports[0], hit); pulseLine(ports[1], hit);
+                for (let i = 0; i < 4; i++) {
+                    for (let j = 3; j >= 0; j--) {
+                        const q = isoPos(i - 1.5, 1.5 - j, 0, cx, cy, step);
+                        const act = i === j && i === m1.s;
+                        drawCube(ctx, q.x, q.y, step * 0.36, i === j ? PAL[i] : '#1e293b', act ? 0.98 : (i === j ? 0.45 : 0.2), act);
+                    }
+                }
+            } else {
+                ports.forEach(pt => drawPortNode(pt, true));
+                for (let i = 0; i < 4; i++) {
+                    for (let k = 0; k < 4; k++) {
+                        for (let j = 3; j >= 0; j--) {
+                            const q = isoPos(i - 1.5, 1.5 - j, k - 1.5, cx, cy + 10, step * 0.84);
+                            if (m1.mode === 'broadcast') {
+                                const diag = (i === j && j === k);
+                                const act = diag && i === m1.s;
+                                drawCube(ctx, q.x, q.y, step * 0.31, diag ? PAL[i] : '#1e293b', act ? 0.98 : (diag ? 0.45 : 0.12), act);
+                                if (act) { pulseLine(ports[0], q); pulseLine(ports[1], q); pulseLine(ports[2], q); }
+                            } else {
+                                const box = (i < 2 && j < 2 && k < 2);
+                                drawCube(ctx, q.x, q.y, step * 0.31, box ? '#a78bfa' : '#1e293b', box ? 0.72 : 0.12, box);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 02 STATE & DRAW (BORDER RANK & W-STATE)
+        ------------------------------------------------------------------- */
+        const m2 = { eps: 0.25, sweep: false, c: document.getElementById('cMod2') };
+        function updateM2Cells() {
+            document.getElementById('m2EpsLbl').textContent = m2.eps.toFixed(3);
+            document.getElementById('m2RawLbl').textContent = m2.eps <= 0.005 ? 'Rank 2 → 3 (W-Limit!)' : 'Rank 2 (Border)';
+            const e = m2.eps;
+            const items = [
+                ['(0,0,0)', 0, 'Canceled! (0)', 'border-rose-500/40 text-rose-300'],
+                ['(1,0,0)', 1, 'W-State Unit', 'border-emerald-500/50 text-emerald-300'],
+                ['(0,1,0)', 1, 'W-State Unit', 'border-emerald-500/50 text-emerald-300'],
+                ['(0,0,1)', 1, 'W-State Unit', 'border-emerald-500/50 text-emerald-300'],
+                ['(1,1,0)', e, 'Tail = ε', 'border-slate-700 text-sky-300'],
+                ['(1,0,1)', e, 'Tail = ε', 'border-slate-700 text-sky-300'],
+                ['(0,1,1)', e, 'Tail = ε', 'border-slate-700 text-sky-300'],
+                ['(1,1,1)', e * e, 'Tail = ε²', 'border-slate-700 text-violet-300']
+            ];
+            document.getElementById('m2CellsGrid').innerHTML = items.map(it =>
+                `<div class="p-2.5 rounded-lg bg-slate-900 border ${it[3]}">
+                    <div class="text-[10px] text-slate-400">Cell ${it[0]}</div>
+                    <div class="text-sm font-bold">${it[1].toFixed(5)}</div>
+                    <div class="text-[10px] opacity-80">${it[2]}</div>
+                </div>`
+            ).join('');
+        }
+        document.getElementById('m2EpsSlider').addEventListener('input', (ev) => {
+            m2.eps = parseInt(ev.target.value, 10) / 1000; m2.sweep = false; updateM2Cells();
+        });
+        document.getElementById('m2SweepBtn').addEventListener('click', () => { m2.eps = 0.95; m2.sweep = true; });
+        document.getElementById('m2ResetBtn').addEventListener('click', () => {
+            m2.eps = 0.50; m2.sweep = false; document.getElementById('m2EpsSlider').value = 500; updateM2Cells();
+        });
+        updateM2Cells();
+
+        function drawMod2() {
+            if (m2.sweep) {
+                m2.eps = Math.max(0.001, m2.eps * 0.965 - 0.0015);
+                document.getElementById('m2EpsSlider').value = Math.round(m2.eps * 1000);
+                updateM2Cells();
+                if (m2.eps <= 0.001) m2.sweep = false;
+            }
+            const p = prepCanvas(m2.c, 640, 320);
+            if (!p) return;
+            const { ctx, w, h } = p;
+
+            // Left Half: 2x2x2 Isometric W-State Cube showing (0,0,0) cancellation & 3 glowing W-cells
+            const cx = w * 0.25, cy = h * 0.56, step = Math.min(w, h) * 0.14;
+            ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('2×2×2 Tensor T(ε) → W-State', cx, 24);
+
+            for (let i = 0; i < 2; i++) {
+                for (let k = 0; k < 2; k++) {
+                    for (let j = 1; j >= 0; j--) {
+                        const q = isoPos(i - 0.5, 0.5 - j, k - 0.5, cx, cy, step);
+                        const wt = i + j + k;
+                        if (wt === 0) {
+                            drawCube(ctx, q.x, q.y, step * 0.36, '#fb7185', 0.15 + 0.35 * m2.eps, false);
+                        } else if (wt === 1) {
+                            drawCube(ctx, q.x, q.y, step * 0.40, '#34d399', 0.95, true);
+                        } else if (wt === 2) {
+                            drawCube(ctx, q.x, q.y, step * 0.34, '#38bdf8', Math.max(0.08, m2.eps * 0.85), false);
+                        } else {
+                            drawCube(ctx, q.x, q.y, step * 0.32, '#a78bfa', Math.max(0.05, m2.eps * m2.eps * 0.9), false);
+                        }
+                    }
+                }
+            }
+
+            // Right Half: Rank Plot (Raw Rank Jump 2->3 vs Smooth Strassen φ = 2)
+            const gx = w * 0.50, gy = 38, gw = w * 0.44, gh = h - 78;
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+            const yR = (r) => gy + gh - ((r - 1) / 2.4) * gh;
+            ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace'; ctx.textAlign = 'right';
+            ctx.fillText('Rank 3', gx - 6, yR(3) + 4);
+            ctx.fillText('Rank 2', gx - 6, yR(2) + 4);
+
+            // Strassen smooth curve
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(gx, yR(2) + 2); ctx.lineTo(gx + gw, yR(2) + 2); ctx.stroke();
+
+            // Raw rank dashed line + jump point at eps=0
+            ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]);
+            ctx.beginPath(); ctx.moveTo(gx + 6, yR(2) - 3); ctx.lineTo(gx + gw, yR(2) - 3); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.beginPath(); ctx.arc(gx, yR(3), 6, 0, Math.PI * 2); ctx.fillStyle = '#fbbf24'; ctx.fill();
+
+            // Current epsilon cursor
+            const curX = gx + m2.eps * gw;
+            const curR = m2.eps <= 0.005 ? 3 : 2;
+            ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(curX, gy); ctx.lineTo(curX, gy + gh); ctx.stroke();
+            ctx.beginPath(); ctx.arc(curX, yR(curR), 6.5, 0, Math.PI * 2); ctx.fillStyle = '#fbbf24'; ctx.fill();
+
+            ctx.textAlign = 'left'; ctx.fillStyle = '#38bdf8';
+            ctx.fillText('— Strassen Spectrum φ = 2.00', gx + 10, gy + 14);
+            ctx.fillStyle = '#fb7185';
+            ctx.fillText('-- Raw Rank (Jumps to 3 at ε=0)', gx + 10, gy + 28);
+            ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+            ctx.fillText('Perturbation ε → 0', gx + gw * 0.5, h - 12);
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 03 STATE & DRAW (DRAGGABLE EUCLIDEAN MAP & CROFTON KNIVES)
+        ------------------------------------------------------------------- */
+        const m3 = {
+            pts: [{ x: -5, y: 2.887, lbl: 'x₁' }, { x: 5, y: 2.887, lbl: 'x₂' }, { x: 0, y: -5.773, lbl: 'x₃' }],
+            theta: 0.4, dragIdx: -1, knives: [], c: document.getElementById('cMod3')
+        };
+        function hull2D(pts) {
+            if (pts.length <= 2) return pts.slice();
+            const s = pts.slice().sort((a, b) => a.x === b.x ? a.y - b.y : a.x - b.x);
+            const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+            const lo = [], up = [];
+            for (const p of s) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+            for (let i = s.length - 1; i >= 0; i--) { const p = s[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+            lo.pop(); up.pop();
+            return lo.concat(up);
+        }
+        function mst2D(pts) {
+            const n = pts.length, used = Array(n).fill(false); used[0] = true;
+            const edges = []; let len = 0;
+            for (let k = 0; k < n - 1; k++) {
+                let best = 1e9, u = -1, v = -1;
+                for (let i = 0; i < n; i++) if (used[i]) for (let j = 0; j < n; j++) if (!used[j]) {
+                    const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+                    if (d < best) { best = d; u = i; v = j; }
+                }
+                if (v !== -1) { used[v] = true; edges.push([pts[u], pts[v]]); len += best; }
+            }
+            return { edges, len };
+        }
+        function setM3Preset(id, pts) {
+            m3.pts = pts; m3.knives = [];
+            ['m3PreWire', 'm3PreTri', 'm3PreSq'].forEach(bid => document.getElementById(bid).classList.toggle('active', bid === id));
+            document.getElementById('m3KnifeVal').textContent = 'Click Throw!';
+        }
+        document.getElementById('m3PreWire').addEventListener('click', () => setM3Preset('m3PreWire', [{ x: -5, y: 0, lbl: 'x₁' }, { x: 5, y: 0, lbl: 'x₂' }]));
+        document.getElementById('m3PreTri').addEventListener('click', () => setM3Preset('m3PreTri', [{ x: -5, y: 2.887, lbl: 'x₁' }, { x: 5, y: 2.887, lbl: 'x₂' }, { x: 0, y: -5.773, lbl: 'x₃' }]));
+        document.getElementById('m3PreSq').addEventListener('click', () => setM3Preset('m3PreSq', [{ x: -5, y: -5, lbl: 'x₁' }, { x: 5, y: -5, lbl: 'x₂' }, { x: 5, y: 5, lbl: 'x₃' }, { x: -5, y: 5, lbl: 'x₄' }]));
+        document.getElementById('m3KnivesBtn').addEventListener('click', () => {
+            m3.knives = [];
+            for (let i = 0; i < 100; i++) m3.knives.push({ th: Math.random() * Math.PI, p: (Math.random() * 2 - 1) * 9.5 });
+        });
+
+        function m3Pointer(e) {
+            const r = m3.c.getBoundingClientRect();
+            const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+            const py = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+            const sc = Math.min(r.width || 600, r.height || 340) / 21;
+            return { x: (px - (r.width || 600) * 0.5) / sc, y: (py - (r.height || 340) * 0.52) / sc };
+        }
+        m3.c.addEventListener('mousedown', (e) => {
+            const q = m3Pointer(e);
+            m3.pts.forEach((pt, idx) => { if (Math.hypot(pt.x - q.x, pt.y - q.y) < 1.6) m3.dragIdx = idx; });
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (m3.dragIdx < 0) return;
+            const q = m3Pointer(e);
+            m3.pts[m3.dragIdx].x = Math.max(-9, Math.min(9, q.x));
+            m3.pts[m3.dragIdx].y = Math.max(-8, Math.min(8, q.y));
+        });
+        window.addEventListener('mouseup', () => { m3.dragIdx = -1; });
+        m3.c.addEventListener('touchstart', (e) => {
+            const q = m3Pointer(e);
+            m3.pts.forEach((pt, idx) => { if (Math.hypot(pt.x - q.x, pt.y - q.y) < 2.0) { m3.dragIdx = idx; e.preventDefault(); } });
+        }, { passive: false });
+        window.addEventListener('touchmove', (e) => {
+            if (m3.dragIdx < 0) return;
+            const q = m3Pointer(e);
+            m3.pts[m3.dragIdx].x = Math.max(-9, Math.min(9, q.x));
+            m3.pts[m3.dragIdx].y = Math.max(-8, Math.min(8, q.y));
+        }, { passive: false });
+        window.addEventListener('touchend', () => { m3.dragIdx = -1; });
+
+        function drawMod3() {
+            m3.theta = (m3.theta + 0.008) % Math.PI;
+            const p = prepCanvas(m3.c, 640, 340);
+            if (!p) return;
+            const { ctx, w, h } = p;
+            const cx = w * 0.5, cy = h * 0.52, sc = Math.min(w, h) / 21;
+            const toPx = (pt) => ({ x: cx + pt.x * sc, y: cy + pt.y * sc });
+
+            // Grid
+            ctx.strokeStyle = 'rgba(148,163,184,0.08)'; ctx.lineWidth = 1;
+            for (let gx = cx % (sc * 2); gx < w; gx += sc * 2) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+            for (let gy = cy % (sc * 2); gy < h; gy += sc * 2) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+            // Random Crofton Knives
+            let hits = 0;
+            m3.knives.forEach(kn => {
+                const ux = Math.cos(kn.th), uy = Math.sin(kn.th), nx = -uy, ny = ux;
+                let lo = 1e9, hi = -1e9;
+                m3.pts.forEach(pt => { const pr = pt.x * ux + pt.y * uy; lo = Math.min(lo, pr); hi = Math.max(hi, pr); });
+                const hit = kn.p >= lo && kn.p <= hi;
+                if (hit) hits++;
+                ctx.strokeStyle = hit ? 'rgba(251,191,36,0.48)' : 'rgba(148,163,184,0.10)';
+                ctx.lineWidth = hit ? 1.3 : 0.8;
+                ctx.beginPath();
+                ctx.moveTo(cx + (ux * kn.p - nx * 14) * sc, cy + (uy * kn.p - ny * 14) * sc);
+                ctx.lineTo(cx + (ux * kn.p + nx * 14) * sc, cy + (uy * kn.p + ny * 14) * sc);
+                ctx.stroke();
+            });
+            if (m3.knives.length > 0) document.getElementById('m3KnifeVal').textContent = `${hits} / 100 cuts`;
+
+            // Hull & MST
+            const hull = hull2D(m3.pts);
+            let perim = 0;
+            for (let i = 0; i < hull.length; i++) {
+                const a = hull[i], b = hull[(i + 1) % hull.length];
+                perim += Math.hypot(a.x - b.x, a.y - b.y);
+            }
+            const halfP = 0.5 * perim;
+            const mst = mst2D(m3.pts);
+
+            document.getElementById('m3HullVal').textContent = `${halfP.toFixed(2)} cm`;
+            document.getElementById('m3MstVal').textContent = `${mst.len.toFixed(2)} cm`;
+            document.getElementById('m3GapVal').textContent = `+${Math.max(0, mst.len - halfP).toFixed(2)} cm / bit`;
+            const refMax = Math.max(25, mst.len * 1.1);
+            document.getElementById('m3HullBar').style.width = `${Math.min(100, (halfP / refMax) * 100)}%`;
+            document.getElementById('m3MstBar').style.width = `${Math.min(100, (mst.len / refMax) * 100)}%`;
+
+            if (hull.length >= 2) {
+                ctx.beginPath();
+                hull.forEach((pt, idx) => { const q = toPx(pt); if (idx === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); });
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.fill();
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 4]); ctx.stroke(); ctx.setLineDash([]);
+            }
+            ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.8;
+            mst.edges.forEach(([a, b]) => { const qa = toPx(a), qb = toPx(b); ctx.beginPath(); ctx.moveTo(qa.x, qa.y); ctx.lineTo(qb.x, qb.y); ctx.stroke(); });
+
+            // Rotating Cauchy-Crofton Caliper
+            const ux = Math.cos(m3.theta), uy = Math.sin(m3.theta), nx = -uy, ny = ux;
+            let lo = 1e9, hi = -1e9;
+            m3.pts.forEach(pt => { const pr = pt.x * ux + pt.y * uy; lo = Math.min(lo, pr); hi = Math.max(hi, pr); });
+            document.getElementById('m3ShadowVal').textContent = `${(hi - lo).toFixed(2)} cm`;
+
+            [lo, hi].forEach(pr => {
+                ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(cx + (ux * pr - nx * 11) * sc, cy + (uy * pr - ny * 11) * sc);
+                ctx.lineTo(cx + (ux * pr + nx * 11) * sc, cy + (uy * pr + ny * 11) * sc);
+                ctx.stroke(); ctx.setLineDash([]);
+            });
+            ctx.strokeStyle = '#34d399'; ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + (ux * lo + nx * 8.6) * sc, cy + (uy * lo + ny * 8.6) * sc);
+            ctx.lineTo(cx + (ux * hi + nx * 8.6) * sc, cy + (uy * hi + ny * 8.6) * sc);
+            ctx.stroke();
+
+            // Cities
+            m3.pts.forEach((pt, idx) => {
+                const q = toPx(pt);
+                ctx.beginPath(); ctx.arc(q.x, q.y, 12, 0, Math.PI * 2);
+                ctx.fillStyle = idx === m3.dragIdx ? '#fbbf24' : '#0284c7'; ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+                ctx.fillText(pt.lbl, q.x, q.y + 4);
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 04 STATE & DRAW (TWO-ERROR ADELIC STABILITY & SNF)
+        ------------------------------------------------------------------- */
+        const m4 = { b: 2, q: 16, L: 0.03, pZ: 1.35, c: document.getElementById('cMod4') };
+        function syncM4() {
+            m4.b = parseInt(document.getElementById('m4B').value, 10);
+            m4.q = parseInt(document.getElementById('m4Q').value, 10);
+            m4.L = parseInt(document.getElementById('m4L').value, 10) / 100;
+            document.getElementById('m4BLbl').textContent = m4.b;
+            document.getElementById('m4QLbl').textContent = m4.q;
+            document.getElementById('m4LLbl').textContent = m4.L.toFixed(2);
+
+            const beta = m4.b / (m4.b + m4.q);
+            const alpha = Math.log2(1 + 3 * m4.L);
+            m4.pZ = Math.max(0.15, 1.50 * (1 - 0.85 * beta) - 0.65 * alpha);
+            document.getElementById('m4Beta').textContent = beta.toFixed(3);
+            document.getElementById('m4Norm2').textContent = `2⁻${m4.q}`;
+            document.getElementById('m4PVal').textContent = m4.pZ.toFixed(2);
+            document.getElementById('m4PBar').style.width = `${Math.min(100, (m4.pZ / 1.5) * 100)}%`;
+
+            const bdg = document.getElementById('m4Badge');
+            if (m4.pZ >= 1.00) {
+                bdg.textContent = 'STABLE ABOVE WIRES';
+                bdg.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold';
+            } else {
+                bdg.textContent = 'STABILITY BROKEN (< 1.00)';
+                bdg.className = 'px-2 py-0.5 rounded bg-rose-500/25 text-rose-300 font-bold';
+            }
+        }
+        ['m4B', 'm4Q', 'm4L'].forEach(id => document.getElementById(id).addEventListener('input', syncM4));
+        syncM4();
+
+        // Worked Example 04 Calculators
+        function syncWk4() {
+            const q = Math.max(4, Math.min(16, parseInt(document.getElementById('wk4Q').value || '10', 10)));
+            const L = parseFloat(document.getElementById('wk4L').value || '0');
+            const G = Math.pow(2, q);
+            const Z = 1 - G - L;
+            document.getElementById('wk4Out').innerHTML =
+                `Target <span class="text-sky-400 font-bold">1.00</span> = <span class="text-emerald-400 font-bold">(${Z.toFixed(2)})</span> [Z] + <span class="text-violet-400 font-bold">${G}</span> [G ∈ 2<sup>${q}</sup>ℤ] + <span class="text-amber-400 font-bold">(${L.toFixed(2)})</span> [L]<br>` +
+                `<span class="text-slate-400">Classically |Z| = ${Math.abs(Z).toFixed(1)} looks huge, yet Z ≡ 1 (mod ${G}) locks planar rank!</span>`;
+
+            const a = parseInt(document.getElementById('snf00').value || '0', 10);
+            const b = parseInt(document.getElementById('snf01').value || '0', 10);
+            const c = parseInt(document.getElementById('snf10').value || '0', 10);
+            const d = parseInt(document.getElementById('snf11').value || '0', 10);
+            const gcd = (x, y) => { x = Math.abs(x); y = Math.abs(y); while (y) { const t = x % y; x = y; y = t; } return x; };
+            const det = Math.abs(a * d - b * c);
+            const d1 = gcd(gcd(a, b), gcd(c, d));
+            const d2 = d1 ? det / d1 : 0;
+            document.getElementById('snfResult').innerHTML =
+                `diag(<strong>${d1}</strong>, <strong class="text-amber-300">${d2}</strong>)<br><span class="text-[10px] text-slate-400">det = ±${det}</span>`;
+        }
+        ['wk4Q', 'wk4L', 'snf00', 'snf01', 'snf10', 'snf11'].forEach(id => document.getElementById(id).addEventListener('input', syncWk4));
+        document.getElementById('wk4ResetSnf').addEventListener('click', () => {
+            document.getElementById('snf00').value = 3; document.getElementById('snf01').value = 5;
+            document.getElementById('snf10').value = 1; document.getElementById('snf11').value = 7;
+            syncWk4();
+        });
+        syncWk4();
+
+        function drawMod4(t) {
+            const p = prepCanvas(m4.c, 640, 320);
+            if (!p) return;
+            const { ctx, w, h } = p;
+            const cy = h * 0.50, xs = [w * 0.14, w * 0.39, w * 0.66, w * 0.89], r = Math.min(w * 0.085, 44);
+
+            ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('=', (xs[0] + xs[1]) * 0.5, cy + 6);
+            ctx.fillText('+', (xs[1] + xs[2]) * 0.5, cy + 6);
+            ctx.fillText('+', (xs[2] + xs[3]) * 0.5, cy + 6);
+
+            const drawMat = (cx, lbl, sub, kind) => {
+                const cell = (r * 2) / 4;
+                for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+                    const jx = kind === 'L' ? Math.sin(t * 0.02 + i * 3 + j) * m4.L * 14 : 0;
+                    const jy = kind === 'L' ? Math.cos(t * 0.017 + i + j * 4) * m4.L * 14 : 0;
+                    const col = kind === 'Y'
+                        ? (i === j ? '#38bdf8' : 'rgba(30,41,59,0.5)')
+                        : kind === 'Z'
+                            ? (i === j ? '#34d399' : `rgba(56,189,248,${Math.min(0.45, m4.b * 0.03)})`)
+                            : `rgba(251,191,36,${Math.min(0.95, 0.12 + m4.L * 1.7)})`;
+                    roundBox(ctx, cx - r + j * cell + 2 + jx, cy - r + i * cell + 2 + jy, cell - 4, cell - 4, 3, col, null);
+                }
+                ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 12px monospace'; ctx.fillText(lbl, cx, cy - r - 18);
+                ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace'; ctx.fillText(sub, cx, cy + r + 20);
+            };
+
+            drawMat(xs[0], 'Exact Y', 'Broadcast', 'Y');
+            drawMat(xs[1], 'Core Z', `2⁻${m4.b}ℤ`, 'Z');
+            drawMat(xs[3], 'Noise L', `‖L‖=${m4.L.toFixed(2)}`, 'L');
+
+            // Concentric 2-adic valuation rings for G in 2^q Z
+            for (let k = 4; k >= 1; k--) {
+                ctx.beginPath(); ctx.arc(xs[2], cy, r * (k / 4), 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(167,139,250,${0.2 + (5 - k) * 0.12})`; ctx.lineWidth = 1.5; ctx.stroke();
+            }
+            const ballR = Math.max(4, r * Math.pow(0.90, m4.q - 2)) * (0.92 + 0.1 * Math.sin(t * 0.006));
+            ctx.beginPath(); ctx.arc(xs[2], cy, ballR, 0, Math.PI * 2);
+            ctx.fillStyle = '#a78bfa'; ctx.fill();
+            ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 12px monospace'; ctx.fillText('2-Adic G', xs[2], cy - r - 18);
+            ctx.fillStyle = '#c4b5fd'; ctx.font = '10px monospace'; ctx.fillText(`|G|₂ = 2⁻${m4.q}`, xs[2], cy + r + 20);
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 05 STATE & DRAW (DUAL-CANVAS MONODROMY & 3D TORUS)
+        ------------------------------------------------------------------- */
+        const m5 = {
+            ang: 0.4, auto: true, drag: false, fake: false,
+            cBase: document.getElementById('cMod5Base'),
+            cTorus: document.getElementById('cMod5Torus')
+        };
+        document.getElementById('m5OrbitBtn').addEventListener('click', (e) => {
+            m5.auto = !m5.auto;
+            e.currentTarget.textContent = m5.auto ? '⏸ Auto-Orbit w: ON' : '▶ Auto-Orbit w: PAUSED';
+            e.currentTarget.classList.toggle('active', m5.auto);
+        });
+        document.getElementById('m5FakeBtn').addEventListener('click', (e) => {
+            m5.fake = !m5.fake;
+            const sec = document.getElementById('mod5');
+            const clash = document.getElementById('m5ClashLbl');
+            sec.classList.toggle('alert-flash', m5.fake);
+            if (m5.fake) {
+                e.currentTarget.textContent = '✕ Clear Fake Algebraic Relation';
+                e.currentTarget.classList.add('active');
+                clash.textContent = '🚨 CONTRADICTION: 2-Adic Jet Collapses to 0.95n < Complex Monodromy Lock 1.50n!';
+                clash.className = 'text-rose-400 font-extrabold';
+            } else {
+                e.currentTarget.textContent = '⚡ Inject Fake Algebraic Period Relation';
+                e.currentTarget.classList.remove('active');
+                clash.textContent = '✓ Complex Place (1.50n) Matches 2-Adic Gauss–Manin Jet (1.50n)';
+                clash.className = 'text-emerald-400 font-bold';
+            }
+        });
+        document.getElementById('wk5Slider').addEventListener('input', (e) => {
+            const m = parseInt(e.target.value, 10);
+            document.getElementById('wk5PhaseLbl').textContent = `Twist ${m * 360}° (m = ${m})`;
+            document.getElementById('wk5MatrixBox').textContent =
+                `Cut along meridian γ₁ → Twist ${m * 360}° → Reglue: P(λ) ↦ [[1, 0], [${2 * m}, 1]] · P(λ)`;
+        });
+
+        function updateM5Drag(e) {
+            const r = m5.cBase.getBoundingClientRect();
+            const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+            const py = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+            const p0x = (r.width || 520) * 0.42, p0y = (r.height || 320) * 0.54;
+            const na = Math.atan2(py - p0y, px - p0x);
+            const cur = Math.atan2(Math.sin(m5.ang), Math.cos(m5.ang));
+            let d = na - cur;
+            if (d > Math.PI) d -= Math.PI * 2;
+            if (d < -Math.PI) d += Math.PI * 2;
+            m5.ang += d;
+        }
+        m5.cBase.addEventListener('mousedown', (e) => { m5.drag = true; m5.auto = false; updateM5Drag(e); });
+        window.addEventListener('mousemove', (e) => { if (m5.drag) updateM5Drag(e); });
+        window.addEventListener('mouseup', () => { m5.drag = false; });
+        m5.cBase.addEventListener('touchstart', (e) => { m5.drag = true; m5.auto = false; updateM5Drag(e); e.preventDefault(); }, { passive: false });
+        window.addEventListener('touchmove', (e) => { if (m5.drag) updateM5Drag(e); }, { passive: false });
+        window.addEventListener('touchend', () => { m5.drag = false; });
+
+        function drawMod5(t) {
+            if (m5.auto && !m5.drag) {
+                m5.ang += 0.015;
+                if (m5.ang > Math.PI * 6) m5.ang -= Math.PI * 6;
+            }
+            const wind = m5.ang / (Math.PI * 2);
+            const mInt = Math.floor(wind + 0.05);
+            document.getElementById('m5WindLbl').textContent = `m = ${mInt}`;
+            document.getElementById('m5CycleLbl').textContent = `γ₂ ↦ γ₂ + ${(2 * wind).toFixed(1)}·γ₁`;
+
+            // Left Canvas: Base W(C) \ {0, 1}
+            const pb = prepCanvas(m5.cBase, 520, 320);
+            if (pb) {
+                const { ctx, w, h } = pb;
+                const p0 = { x: w * 0.42, y: h * 0.54 }, p1 = { x: w * 0.80, y: h * 0.54 };
+                const orb = Math.min(w, h) * 0.28;
+                ctx.strokeStyle = 'rgba(251,191,36,0.38)'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+                ctx.beginPath(); ctx.arc(p0.x, p0.y, orb, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+                [{ pt: p0, t: 'λ = 0' }, { pt: p1, t: 'λ = 1' }].forEach(it => {
+                    ctx.beginPath(); ctx.arc(it.pt.x, it.pt.y, 7, 0, Math.PI * 2);
+                    ctx.fillStyle = '#070d1a'; ctx.fill(); ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.5; ctx.stroke();
+                    ctx.fillStyle = '#fda4af'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+                    ctx.fillText(it.t, it.pt.x, it.pt.y + 22);
+                });
+
+                const wx = p0.x + orb * Math.cos(m5.ang), wy = p0.y + orb * Math.sin(m5.ang);
+                ctx.beginPath(); ctx.arc(wx, wy, 9, 0, Math.PI * 2);
+                ctx.fillStyle = '#fbbf24'; ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px monospace'; ctx.fillText('w', wx, wy - 14);
+            }
+
+            // Right Canvas: Rotating 3D Fiber Torus with Dehn-Twisting Betti Cycles
+            const pt = prepCanvas(m5.cTorus, 520, 320);
+            if (pt) {
+                const { ctx, w, h } = pt;
+                const cx = w * 0.5, cy = h * 0.54, R = Math.min(w, h) * 0.29, r = Math.min(w, h) * 0.125;
+                const yaw = t * 0.0004, tilt = 0.62;
+                const torusPt = (u, v) => {
+                    const rad = R + r * Math.cos(v);
+                    const x = rad * Math.cos(u + yaw);
+                    const y = rad * Math.sin(u + yaw);
+                    const z = r * Math.sin(v);
+                    return { x: cx + x, y: cy + y * Math.sin(tilt) - z * Math.cos(tilt) };
+                };
+
+                ctx.strokeStyle = 'rgba(148,163,184,0.16)'; ctx.lineWidth = 1;
+                for (let i = 0; i < 16; i++) {
+                    const u = (i / 16) * Math.PI * 2;
+                    ctx.beginPath();
+                    for (let j = 0; j <= 24; j++) { const q = torusPt(u, (j / 24) * Math.PI * 2); if (j === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); }
+                    ctx.stroke();
+                }
+                for (let j = 0; j < 10; j++) {
+                    const v = (j / 10) * Math.PI * 2;
+                    ctx.beginPath();
+                    for (let i = 0; i <= 40; i++) { const q = torusPt((i / 40) * Math.PI * 2, v); if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); }
+                    ctx.stroke();
+                }
+
+                // Meridian \gamma_1
+                ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.2;
+                ctx.beginPath();
+                for (let s = 0; s <= 48; s++) { const q = torusPt(Math.PI * 0.4, (s / 48) * Math.PI * 2); if (s === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); }
+                ctx.stroke();
+
+                // Sheared Longitude \gamma_2 -> \gamma_2 + 2*wind*\gamma_1
+                ctx.strokeStyle = m5.fake ? '#fb7185' : '#fbbf24'; ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let s = 0; s <= 180; s++) {
+                    const u = (s / 180) * Math.PI * 2;
+                    const q = torusPt(u, 0.3 + wind * 2.0 * u);
+                    if (s === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+                }
+                ctx.stroke();
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 06 STATE & DRAW (BALMER TTG VS OPENAI ATG & LEAN 4)
+        ------------------------------------------------------------------- */
+        const c6 = document.getElementById('cMod6');
+        document.querySelectorAll('#m6Filters .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const f = btn.dataset.f;
+                document.querySelectorAll('#m6Filters .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('#m6Grid > div').forEach(card => {
+                    card.classList.toggle('hidden', f !== 'all' && card.dataset.st !== f);
+                });
+            });
+        });
+        const SPECS = {
+            erh: `-- Lean 4 Kernel-Checked Boundary (Family 384 • 0 sorry)\ntheorem ExtendedRiemannHypothesis (K : Type*) [Field K] [NumberField K]\n  (ρ : ℂ) (hStrip : 0 < ρ.re ∧ ρ.re < 1) (hZero : DedekindZeta K ρ = 0) :\n  ρ.re = (1 : ℝ) / 2 := by exact ATG.AdelicProductContradiction K ρ hStrip hZero`,
+            sch: `-- Lean 4 Concrete 2-Adic Taylor Engine (Family 382 • >1.41M LOC)\ntheorem SchanuelConjecture (n : ℕ) (z : Fin n → ℂ) (hLin : LinearIndependent ℚ z) :\n  TranscendenceDegree ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z)) ≥ n := by\n  exact ATG.GmTwoAdicTaylorComparison n z hLin`
+        };
+        document.getElementById('wk6Code').textContent = SPECS.erh;
+        document.getElementById('wk6BtnErh').addEventListener('click', (e) => {
+            document.getElementById('wk6Code').textContent = SPECS.erh;
+            e.currentTarget.classList.add('active'); document.getElementById('wk6BtnSch').classList.remove('active');
+        });
+        document.getElementById('wk6BtnSch').addEventListener('click', (e) => {
+            document.getElementById('wk6Code').textContent = SPECS.sch;
+            e.currentTarget.classList.add('active'); document.getElementById('wk6BtnErh').classList.remove('active');
+        });
+
+        function drawMod6(t) {
+            const p = prepCanvas(c6, 960, 260);
+            if (!p) return;
+            const { ctx, w, h } = p;
+            const mid = w * 0.5;
+
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(mid, 16); ctx.lineTo(mid, h - 16); ctx.stroke();
+
+            // Left: Balmer TTG Chromatic Prime Cone Spc(K)
+            const lx = mid * 0.5, ly = h * 0.54;
+            ctx.fillStyle = '#a78bfa'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+            ctx.fillText("BALMER'S TTG: Spc(K) Prime ⊗-Ideals (No Metric)", lx, 26);
+
+            const strata = [
+                { x: lx, y: ly - 48, lbl: 'K(0) = Hℚ', col: '#38bdf8' },
+                { x: lx - 70, y: ly + 12, lbl: 'p=2: K(1), K(2)..', col: '#a78bfa' },
+                { x: lx, y: ly + 22, lbl: 'p=3: K(1), K(2)..', col: '#c084fc' },
+                { x: lx + 70, y: ly + 12, lbl: 'p=5: K(1), K(2)..', col: '#818cf8' }
+            ];
+            for (let i = 1; i < strata.length; i++) {
+                ctx.strokeStyle = 'rgba(167,139,250,0.4)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(strata[0].x, strata[0].y); ctx.lineTo(strata[i].x, strata[i].y); ctx.stroke();
+            }
+            strata.forEach((s, idx) => {
+                const pulse = 7 + 2 * Math.sin(t * 0.004 + idx);
+                ctx.beginPath(); ctx.arc(s.x, s.y, pulse, 0, Math.PI * 2);
+                ctx.fillStyle = s.col; ctx.fill();
+                ctx.fillStyle = '#cbd5e1'; ctx.font = '10px monospace'; ctx.fillText(s.lbl, s.x, s.y + 22);
+            });
+            ctx.fillStyle = '#64748b'; ctx.fillText('Zariski Topology • Exact Triangles • Homotopy Strata', lx, h - 16);
+
+            // Right: OpenAI ATG Metric Euclidean Hull + Period Gauge
+            const rx = mid + mid * 0.5, ry = h * 0.54;
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px monospace';
+            ctx.fillText("OPENAI'S ATG: Strassen Spectrum on Euclidean ℝ²", rx, 26);
+
+            const tri = [
+                { x: rx - 75, y: ry + 34 },
+                { x: rx + 25, y: ry + 34 },
+                { x: rx - 25, y: ry - 46 }
+            ];
+            ctx.beginPath();
+            ctx.moveTo(tri[0].x, tri[0].y); ctx.lineTo(tri[1].x, tri[1].y); ctx.lineTo(tri[2].x, tri[2].y); ctx.closePath();
+            ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.fill();
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.stroke();
+            tri.forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill(); });
+
+            roundBox(ctx, rx + 50, ry - 32, 115, 64, 10, '#0b192e', '#34d399');
+            ctx.fillStyle = '#34d399'; ctx.font = 'bold 10px monospace';
+            ctx.fillText('∫_γ ω Periods', rx + 107, ry - 8);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText('Tr_{K/ℚ}(ξT)', rx + 107, ry + 12);
+            ctx.fillStyle = '#64748b'; ctx.fillText('½ perim(conv(I)) Metric • Adelic Stability Meter', rx, h - 16);
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 07 STATE & DRAW (FIELD TRACE & GIANT CONJUGATES PARADOX)
+        ------------------------------------------------------------------- */
+        const m7 = { m: 8, wireMode: false, c: document.getElementById('cMod7') };
+        function syncM7() {
+            m7.m = parseInt(document.getElementById('m7MSlider').value, 10);
+            const amp = Math.pow(1 + Math.SQRT2, m7.m);
+            const iota = Math.pow(1 - Math.SQRT2, m7.m);
+            const trInt = Math.round(amp + iota);
+            document.getElementById('m7MLbl').textContent = m7.m;
+            document.getElementById('m7AmpLbl').textContent = amp.toLocaleString(undefined, { maximumFractionDigits: 1 });
+            document.getElementById('wk7Out').innerHTML =
+                `<div>1. Target Place ι: &nbsp;&nbsp;ι(α<sub>${m7.m}</sub>) = (1 − √2)<sup>${m7.m}</sup> = <strong class="text-sky-400">${iota.toExponential(3)}</strong> (Tiny analytic tail!)</div>` +
+                `<div>2. Conjugate σ₂: &nbsp;&nbsp;σ₂(α<sub>${m7.m}</sub>) = (1 + √2)<sup>${m7.m}</sup> = <strong class="text-rose-400">${amp.toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong> (Giant amplitude × ${m7.wireMode ? 'Single Wire' : 'Rank-1 W'})</div>` +
+                `<div class="text-emerald-300 pt-1 border-t border-slate-800">⇒ Exact Rational Trace: Tr<sub>ℚ(√2)/ℚ</sub>(½Y + α<sub>${m7.m}</sub>W) = Y + <strong>${trInt.toLocaleString()}</strong>·W ∈ ℤ — Classical norm explodes to ${trInt.toLocaleString()}, while ATG planar cost stays locked at <strong>P ≈ 1.50</strong>!</div>`;
+        }
+        document.getElementById('m7MSlider').addEventListener('input', syncM7);
+        document.getElementById('m7ModeRank1').addEventListener('click', (e) => {
+            m7.wireMode = false; e.currentTarget.classList.add('active'); document.getElementById('m7ModeWire').classList.remove('active'); syncM7();
+        });
+        document.getElementById('m7ModeWire').addEventListener('click', (e) => {
+            m7.wireMode = true; e.currentTarget.classList.add('active'); document.getElementById('m7ModeRank1').classList.remove('active'); syncM7();
+        });
+        syncM7();
+
+        function drawMod7(t) {
+            const p = prepCanvas(m7.c, 960, 320);
+            if (!p) return;
+            const { ctx, w, h } = p;
+            const pw = w / 3;
+            const amp = Math.pow(1 + Math.SQRT2, m7.m);
+
+            [1, 2].forEach(k => {
+                ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(pw * k, 14); ctx.lineTo(pw * k, h - 14); ctx.stroke();
+            });
+
+            // Panel 1: Target \iota(T) (Clean 3-Way Broadcast)
+            const c1x = pw * 0.5, cy = h * 0.56, R = Math.min(pw, h) * 0.28;
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('1. TARGET ι(T): Entries 0, 1', c1x, 24);
+            const tri1 = [{ x: c1x, y: cy - R }, { x: c1x - R * 0.88, y: cy + R * 0.55 }, { x: c1x + R * 0.88, y: cy + R * 0.55 }];
+            ctx.beginPath(); ctx.moveTo(tri1[0].x, tri1[0].y); ctx.lineTo(tri1[1].x, tri1[1].y); ctx.lineTo(tri1[2].x, tri1[2].y); ctx.closePath();
+            ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fill(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.stroke();
+            tri1.forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2); ctx.fillStyle = '#0284c7'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.stroke(); });
+            ctx.fillStyle = '#34d399'; ctx.fillText('High Planar Cost P = 1.50', c1x, h - 16);
+
+            // Panel 2: Conjugate \sigma_2(T) (Giant Amplitude Pillars + Cheap Geometry)
+            const c2x = pw * 1.5;
+            ctx.fillStyle = '#fbbf24'; ctx.fillText(`2. CONJUGATE σ₂(T): ~${Math.round(amp).toLocaleString()}`, c2x, 24);
+            const logFrac = Math.min(1, Math.log10(Math.max(2, amp)) / 5.5);
+            for (let b = 0; b < 3; b++) {
+                const bh = Math.max(14, (h * 0.55) * logFrac * (0.8 + 0.1 * b + 0.05 * Math.sin(t * 0.007 + b)));
+                roundBox(ctx, pw + 24 + b * 22, h - 46 - bh, 15, bh, 4, '#fb7185', null);
+            }
+            const g2x = pw + pw * 0.66;
+            const tri2 = [{ x: g2x, y: cy - R * 0.8 }, { x: g2x - R * 0.7, y: cy + R * 0.45 }, { x: g2x + R * 0.7, y: cy + R * 0.45 }];
+            if (m7.wireMode) {
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3; ctx.setLineDash([5, 4]);
+                ctx.beginPath(); ctx.moveTo(tri2[1].x, tri2[1].y); ctx.lineTo(tri2[2].x, tri2[2].y); ctx.stroke(); ctx.setLineDash([]);
+            }
+            tri2.forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2); ctx.fillStyle = '#334155'; ctx.fill(); ctx.strokeStyle = '#fbbf24'; ctx.stroke(); });
+            ctx.fillStyle = '#38bdf8'; ctx.fillText(m7.wireMode ? '1 Cheap Wire (P = 0.50)' : 'Rank-1 Product (P = 0.00)', c2x, h - 16);
+
+            // Panel 3: Rational Trace Comparison Bars
+            const c3x = pw * 2.5, base = h - 46, maxH = h * 0.58;
+            ctx.fillStyle = '#34d399'; ctx.fillText('3. RATIONAL TRACE Tr(ξT)', c3x, 24);
+            const clH = Math.min(maxH * 1.15, maxH * (0.25 + logFrac * 0.95));
+            roundBox(ctx, pw * 2 + pw * 0.28 - 22, base - clH, 44, clH, 6, '#fb7185', null);
+            ctx.fillStyle = '#fda4af'; ctx.font = 'bold 10px monospace';
+            ctx.fillText('BLOWS UP!', pw * 2 + pw * 0.28, base - clH - 6);
+            ctx.fillStyle = '#94a3b8'; ctx.fillText('Classical', pw * 2 + pw * 0.28, base + 16);
+
+            const atgVal = m7.wireMode ? 1.42 : 1.48;
+            const atgH = (atgVal / 2.0) * maxH;
+            roundBox(ctx, pw * 2 + pw * 0.72 - 22, base - atgH, 44, atgH, 6, '#34d399', null);
+            ctx.fillStyle = '#6ee7b7'; ctx.fillText(`P = ${atgVal}`, pw * 2 + pw * 0.72, base - atgH - 6);
+            ctx.fillStyle = '#94a3b8'; ctx.fillText('ATG Gauge', pw * 2 + pw * 0.72, base + 16);
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 08 STATE & DRAW (ERH & FROBENIUS TRAP MOD q)
+        ------------------------------------------------------------------- */
+        const m8 = { beta: 0.76, q: 7, frob: true, drag: false, c: document.getElementById('cMod8') };
+        function modPow(b, e, m) {
+            let r = 1, x = b % m, k = e;
+            while (k > 0) { if (k & 1) r = (r * x) % m; x = (x * x) % m; k >>= 1; }
+            return r;
+        }
+        function syncM8() {
+            document.getElementById('m8Beta').value = Math.round(m8.beta * 100);
+            document.getElementById('m8BetaLbl').textContent = m8.beta.toFixed(2);
+            m8.q = parseInt(document.getElementById('m8QSel').value, 10);
+            m8.frob = document.getElementById('m8ExpSel').value === 'frob';
+            document.getElementById('m8QLbl').textContent = m8.q;
+            document.getElementById('m8ModeLbl').textContent = m8.frob ? `Frobenius m = ${m8.q}` : `Fermat m = ${m8.q - 1}`;
+
+            const ban = document.getElementById('m8Banner');
+            const txt = document.getElementById('m8BannerTxt');
+            const sec = document.getElementById('mod8');
+            if (m8.beta > 0.505 && m8.frob) {
+                sec.classList.add('alert-flash');
+                ban.className = 'p-3.5 rounded-xl bg-rose-950/70 border border-rose-500/60 mono text-xs flex flex-wrap justify-between items-center gap-2';
+                txt.textContent = `🚨 ADELIC CONTRADICTION: Off-line zero β = ${m8.beta.toFixed(2)} forces prime-bias upper bound e_up(T) → 0 below planar Frobenius floor c⌊√log m⌋!`;
+            } else if (!m8.frob) {
+                sec.classList.remove('alert-flash');
+                ban.className = 'p-3.5 rounded-xl bg-amber-950/60 border border-amber-500/50 mono text-xs flex flex-wrap justify-between items-center gap-2';
+                txt.textContent = `⚠ FERMAT COLLAPSE (m = q−1): b^(q-1) ≡ 1 (mod q) destroys rank jump! Switch back to Frobenius m = q.`;
+            } else {
+                sec.classList.remove('alert-flash');
+                ban.className = 'p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 mono text-xs flex flex-wrap justify-between items-center gap-2';
+                txt.textContent = `✓ ON CRITICAL LINE (β = 0.50): Prime-sum fluctuations stay O(X^{1/2}); upper bound stays peacefully above planar floor!`;
+            }
+
+            // Update Worked Example 08 Table
+            const exp = m8.frob ? m8.q : m8.q - 1;
+            let th = '', td = '';
+            for (let b = 0; b < m8.q; b++) {
+                const v = modPow(b, exp, m8.q);
+                th += `<th class="px-2 py-1 text-slate-400">${b}</th>`;
+                td += `<td class="px-2 py-1 font-bold ${v === b ? 'text-emerald-400' : 'text-rose-400'}">${v}</td>`;
+            }
+            document.getElementById('wk8Table').innerHTML =
+                `<div class="text-slate-300 mb-1.5">Prime <strong>q = ${m8.q}</strong>, Exponent <strong>m = ${exp}</strong>: ${m8.frob ? '<span class="text-emerald-400">Identity Fold (Full Rank ' + m8.q + '!)</span>' : '<span class="text-rose-400">Fermat Collapse (Rank 2!)</span>'}</div>` +
+                `<table class="w-full text-center border-collapse"><tr class="border-b border-slate-800"><th class="text-left text-slate-400">b</th>${th}</tr><tr><td class="text-left text-amber-300">b^${exp} mod ${m8.q}</td>${td}</tr></table>`;
+        }
+        document.getElementById('m8Beta').addEventListener('input', (e) => { m8.beta = parseInt(e.target.value, 10) / 100; syncM8(); });
+        document.getElementById('m8QSel').addEventListener('change', syncM8);
+        document.getElementById('m8ExpSel').addEventListener('change', syncM8);
+        document.getElementById('m8CritBtn').addEventListener('click', () => { m8.beta = 0.50; syncM8(); });
+        document.getElementById('m8OffBtn').addEventListener('click', () => { m8.beta = 0.76; m8.frob = true; document.getElementById('m8ExpSel').value = 'frob'; syncM8(); });
+
+        function dragM8(e) {
+            const r = m8.c.getBoundingClientRect();
+            const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+            const w = r.width || 960;
+            const stripX = 36, stripW = w * 0.34;
+            if (px <= stripX + stripW + 30) {
+                m8.beta = Math.max(0.50, Math.min(0.95, (px - stripX) / stripW));
+                syncM8();
+            }
+        }
+        m8.c.addEventListener('mousedown', (e) => { m8.drag = true; dragM8(e); });
+        window.addEventListener('mousemove', (e) => { if (m8.drag) dragM8(e); });
+        window.addEventListener('mouseup', () => { m8.drag = false; });
+        m8.c.addEventListener('touchstart', (e) => { m8.drag = true; dragM8(e); }, { passive: true });
+        window.addEventListener('touchmove', (e) => { if (m8.drag) dragM8(e); }, { passive: true });
+        window.addEventListener('touchend', () => { m8.drag = false; });
+        syncM8();
+
+        function drawMod8(t) {
+            const p = prepCanvas(m8.c, 960, 330);
+            if (!p) return;
+            const { ctx, w, h } = p;
+
+            // Left 38%: Critical Strip 0 <= Re(s) <= 1
+            const sx = 36, sy = 28, sw = w * 0.33, sh = h - 78;
+            roundBox(ctx, sx, sy, sw, sh, 6, 'rgba(30,58,138,0.22)', '#334155');
+            const midX = sx + sw * 0.5;
+            ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+            ctx.beginPath(); ctx.moveTo(midX, sy); ctx.lineTo(midX, sy + sh); ctx.stroke(); ctx.setLineDash([]);
+
+            ctx.fillStyle = '#34d399'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('Re(s)=1/2', midX, sy + sh + 15);
+            ctx.fillStyle = '#94a3b8'; ctx.fillText('0', sx, sy + sh + 15); ctx.fillText('1', sx + sw, sy + sh + 15);
+
+            // Conjugate zeros at beta and 1-beta
+            const z1x = sx + m8.beta * sw, z2x = sx + (1 - m8.beta) * sw, zy = sy + sh * 0.36;
+            [z1x, z2x].forEach((zx, idx) => {
+                ctx.beginPath(); ctx.arc(zx, zy + idx * 54, 8, 0, Math.PI * 2);
+                ctx.fillStyle = m8.beta > 0.505 ? '#fb7185' : '#34d399'; ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+            });
+            ctx.fillStyle = '#fda4af'; ctx.font = 'bold 11px monospace';
+            ctx.fillText(`ρ (β=${m8.beta.toFixed(2)})`, z1x, zy - 13);
+
+            // Prime-sum wave at bottom of strip
+            ctx.strokeStyle = m8.beta > 0.505 ? '#fb7185' : '#38bdf8'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i <= 50; i++) {
+                const u = i / 50;
+                const amp = (2 + (m8.beta - 0.5) * 34 * u) * Math.sin(u * 16 - t * 0.005);
+                const wx = sx + u * sw, wy = h - 18 - amp;
+                if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+            }
+            ctx.stroke();
+
+            // Right 55%: Asymptotic Crossover Plot vs log_2(m)
+            const gx = w * 0.45, gy = 28, gw = w * 0.50, gh = h - 68;
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+            const fLow = (lm) => m8.frob ? 0.44 * Math.floor(Math.sqrt(lm)) : 0.25;
+            const fUp = (lm) => (m8.beta <= 0.505) ? 3.3 : 3.4 * Math.exp(-0.22 * (m8.beta - 0.5) * lm);
+            const toX = (lm) => gx + (lm / 64) * gw;
+            const toY = (v) => gy + gh - (Math.min(3.8, Math.max(0, v)) / 3.8) * gh;
+
+            // Contradiction shading
+            if (m8.beta > 0.505 && m8.frob) {
+                ctx.fillStyle = 'rgba(251,113,133,0.16)';
+                ctx.beginPath();
+                let first = null;
+                for (let lm = 2; lm <= 64; lm++) {
+                    if (fUp(lm) < fLow(lm)) {
+                        if (first === null) { first = lm; ctx.moveTo(toX(lm), toY(fLow(lm))); }
+                        else ctx.lineTo(toX(lm), toY(fLow(lm)));
+                    }
+                }
+                if (first !== null) {
+                    for (let lm = 64; lm >= first; lm--) ctx.lineTo(toX(lm), toY(fUp(lm)));
+                    ctx.closePath(); ctx.fill();
+                }
+            }
+
+            // Planar Frobenius floor curve
+            ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let lm = 1; lm <= 64; lm += 0.5) {
+                const px = toX(lm), py = toY(fLow(lm));
+                if (lm === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            // Adelic Prime-Excess upper bound curve
+            ctx.strokeStyle = m8.beta > 0.505 ? '#fb7185' : '#38bdf8'; ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let lm = 1; lm <= 64; lm += 0.5) {
+                const px = toX(lm), py = toY(fUp(lm));
+                if (lm === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            ctx.textAlign = 'left'; ctx.font = '11px monospace';
+            ctx.fillStyle = '#34d399'; ctx.fillText('— Planar Frobenius Floor c⌊√log m⌋', gx + 12, gy + 16);
+            ctx.fillStyle = m8.beta > 0.505 ? '#fb7185' : '#38bdf8';
+            ctx.fillText(m8.beta > 0.505 ? '— Off-Line Adelic Upper Bound e_up → 0' : '— Critical-Line Upper Bound (Consistent)', gx + 12, gy + 32);
+            ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+            ctx.fillText('Multiplicity Scale log₂(m)', gx + gw * 0.5, h - 10);
+        }
+
+        /* -------------------------------------------------------------------
+           MODULE 09 STATE & DRAW (THERMAL LOG-SUM-EXP Δ(S) LAW)
+        ------------------------------------------------------------------- */
+        const m9 = {
+            delta: 1.50, m: 4, H: [6.0, 4.5, 3.0, 2.2, 1.6, 1.2],
+            cMap: document.getElementById('cMod9Map'),
+            cPlot: document.getElementById('cMod9Plot')
+        };
+        function calcLSE(arr, d) {
+            const mx = Math.max(...arr);
+            const sd = Math.max(0.02, d);
+            const exps = arr.map(h => Math.pow(2, (h - mx) / sd));
+            const sum = exps.reduce((a, b) => a + b, 0);
+            const probs = exps.map(v => v / sum);
+            const lse = mx + sd * Math.log2(sum);
+            return { mx, probs, lse, tax: lse - mx };
+        }
+        function syncM9() {
+            document.getElementById('m9DSlider').value = Math.round(m9.delta * 100);
+            document.getElementById('m9DLbl').textContent = `${m9.delta.toFixed(2)} km`;
+            document.getElementById('m9MLbl').textContent = m9.m;
+            const res = calcLSE(m9.H.slice(0, m9.m), m9.delta);
+            document.getElementById('m9MaxOut').textContent = res.mx.toFixed(2);
+            document.getElementById('m9LseOut').textContent = res.lse.toFixed(2);
+            document.getElementById('m9TaxOut').textContent = `+${res.tax.toFixed(2)}`;
+            syncWk9();
+        }
+        function syncWk9() {
+            const h1 = parseFloat(document.getElementById('wk9H1').value || '6');
+            const h2 = parseFloat(document.getElementById('wk9H2').value || '4.5');
+            const h3 = parseFloat(document.getElementById('wk9H3').value || '3');
+            const r = calcLSE([h1, h2, h3], m9.delta);
+            document.getElementById('wk9CalcOut').innerHTML =
+                `At Temp <strong class="text-amber-300">Δ(S) = ${m9.delta.toFixed(2)}</strong>: Boltzmann Shares p = [` +
+                `<strong class="text-amber-300">${(r.probs[0] * 100).toFixed(1)}%</strong>, ` +
+                `<strong class="text-sky-300">${(r.probs[1] * 100).toFixed(1)}%</strong>, ` +
+                `<strong class="text-emerald-300">${(r.probs[2] * 100).toFixed(1)}%</strong>]<br>` +
+                `Tropical Max = <strong>${r.mx.toFixed(2)}</strong> &nbsp;≤&nbsp; Exact H_LSE = <strong class="text-amber-300">${r.lse.toFixed(3)}</strong> &nbsp;≤&nbsp; Ceiling = <strong class="text-rose-300">${(r.mx + m9.delta * Math.log2(3)).toFixed(3)}</strong>`;
+        }
+        document.getElementById('m9DSlider').addEventListener('input', (e) => { m9.delta = parseInt(e.target.value, 10) / 100; syncM9(); });
+        document.getElementById('m9MSlider').addEventListener('input', (e) => { m9.m = parseInt(e.target.value, 10); syncM9(); });
+        document.querySelectorAll('.m9-pre').forEach(btn => btn.addEventListener('click', () => {
+            m9.delta = parseFloat(btn.dataset.d);
+            document.querySelectorAll('.m9-pre').forEach(b => b.classList.toggle('active', b === btn));
+            syncM9();
+        }));
+        ['wk9H1', 'wk9H2', 'wk9H3'].forEach(id => document.getElementById(id).addEventListener('input', syncWk9));
+        syncM9();
+
+        function drawMod9(t) {
+            const active = m9.H.slice(0, m9.m);
+            const res = calcLSE(active, m9.delta);
+            const heat = Math.min(1, m9.delta / 4.5);
+
+            // Left Canvas: Breathing Polygon Thermostat S in R^2
+            const pm = prepCanvas(m9.cMap, 520, 320);
+            if (pm) {
+                const { ctx, w, h } = pm;
+                const cx = w * 0.5, cy = h * 0.53, maxR = Math.min(w, h) * 0.35;
+                const rad = Math.max(6, maxR * Math.pow(m9.delta / 4.5, 0.65) * (1 + 0.03 * Math.sin(t * 0.004)));
+
+                for (let ring = 0; ring < 3; ring++) {
+                    const ph = ((t * 0.0007 + ring / 3) % 1);
+                    ctx.beginPath(); ctx.arc(cx, cy, rad * (0.3 + 1.1 * ph), 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(251,191,36,${(1 - ph) * (0.15 + 0.4 * heat)})`;
+                    ctx.lineWidth = 1.5; ctx.stroke();
+                }
+
+                const poly = [];
+                for (let i = 0; i < 5; i++) {
+                    const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+                    poly.push({ x: cx + rad * Math.cos(a), y: cy + rad * Math.sin(a) });
+                }
+                ctx.beginPath();
+                poly.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+                ctx.closePath();
+                ctx.fillStyle = m9.delta < 0.2 ? 'rgba(56,189,248,0.22)' : `rgba(251,191,36,${0.12 + 0.18 * heat})`;
+                ctx.fill();
+                ctx.strokeStyle = m9.delta < 0.2 ? '#38bdf8' : '#fbbf24'; ctx.lineWidth = 2.4; ctx.stroke();
+
+                poly.forEach(pt => {
+                    ctx.beginPath(); ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
+                    ctx.fillStyle = m9.delta < 0.2 ? '#38bdf8' : '#f59e0b'; ctx.fill();
+                    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8; ctx.stroke();
+                });
+
+                ctx.fillStyle = m9.delta < 0.2 ? '#38bdf8' : '#fbbf24';
+                ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+                ctx.fillText(m9.delta < 0.2 ? '❄️ TROPICAL LIMIT (Cities Coalesce: Δ → 0)' : `🔥 SPATIAL THERMOSTAT Δ(S) = ${m9.delta.toFixed(2)} km`, cx, 22);
+            }
+
+            // Right Canvas: Top Diagonal Boltzmann Cubes + Bottom Free-Energy Curve
+            const pp = prepCanvas(m9.cPlot, 520, 320);
+            if (pp) {
+                const { ctx, w, h } = pp;
+                const slot = Math.min(68, (w - 40) / m9.m);
+                const sx = (w - slot * m9.m) * 0.5 + slot * 0.5;
+                for (let i = 0; i < m9.m; i++) {
+                    const bx = sx + i * slot, by = 38 + (i / Math.max(1, m9.m - 1)) * 46;
+                    const pr = res.probs[i];
+                    const col = pr > 0.45 ? '#fbbf24' : (pr > 0.15 ? '#38bdf8' : '#334155');
+                    drawCube(ctx, bx, by, 14, col, 0.35 + 0.65 * Math.pow(pr, 0.4), pr > 0.25);
+                    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+                    ctx.fillText(`T${i + 1}:${Math.round(pr * 100)}%`, bx, by + 26);
+                }
+
+                // Free-Energy Curve Plot
+                const gx = 44, gy = h * 0.48, gw = w - 66, gh = h * 0.42;
+                const yTop = res.mx + 4.5 * Math.log2(m9.m) + 1;
+                const toX = (d) => gx + (d / 4.5) * gw;
+                const toY = (v) => gy + gh - (v / yTop) * gh;
+
+                ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+                // Shaded Shannon Entropy Tax area
+                ctx.fillStyle = 'rgba(251,191,36,0.18)';
+                ctx.beginPath(); ctx.moveTo(toX(0.05), toY(res.mx));
+                for (let s = 0; s <= 60; s++) {
+                    const d = 0.05 + (s / 60) * 4.45;
+                    ctx.lineTo(toX(d), toY(calcLSE(active, d).lse));
+                }
+                ctx.lineTo(toX(4.5), toY(res.mx)); ctx.closePath(); ctx.fill();
+
+                // Tropical Max line
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+                ctx.beginPath(); ctx.moveTo(gx, toY(res.mx)); ctx.lineTo(gx + gw, toY(res.mx)); ctx.stroke();
+
+                // Upper Ceiling line
+                ctx.strokeStyle = '#fb7185';
+                ctx.beginPath(); ctx.moveTo(toX(0), toY(res.mx)); ctx.lineTo(toX(4.5), toY(res.mx + 4.5 * Math.log2(m9.m))); ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Exact LSE curve
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let s = 0; s <= 60; s++) {
+                    const d = 0.05 + (s / 60) * 4.45;
+                    const px = toX(d), py = toY(calcLSE(active, d).lse);
+                    if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                const curX = toX(m9.delta), curY = toY(res.lse);
+                ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#fbbf24'; ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+                ctx.fillStyle = '#fbbf24'; ctx.font = '10px monospace'; ctx.textAlign = 'left';
+                ctx.fillText('— Exact H_LSE(Δ)   -- Ceiling   -- Tropical Max', gx + 8, gy + 12);
+                ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+                ctx.fillText('Spatial Temperature Δ(S) [km]', gx + gw * 0.5, h - 6);
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           ISOLATED MASTER ANIMATION LOOP (EACH MODULE WRAPPED IN TRY/CATCH)
+        ------------------------------------------------------------------- */
+        const RENDERERS = [drawMod1, drawMod2, drawMod3, drawMod4, drawMod5, drawMod6, drawMod7, drawMod8, drawMod9];
+
+        function masterTick(now) {
+            const t = now || performance.now();
+            for (let i = 0; i < RENDERERS.length; i++) {
+                try {
+                    RENDERERS[i](t);
+                } catch (err) {
+                    // Isolated guard so a transient issue in one module never halts the others
+                }
+            }
+            requestAnimationFrame(masterTick);
+        }
+
+        requestAnimationFrame(masterTick);
+    })();
+    </script>
+</body>
+</html>
